@@ -6,7 +6,7 @@
     }
   ],
   "title": "Converse of Wolstenholme's Theorem: Prime-Power Reductions and All-Prime-Power Family Elimination for Cofactors 2 <= m <= 140",
-  "description": "Let w(n) = C(2n - 1, n - 1), and let condition (C_r) be w(n) \u2261 1 (mod n^r). Wolstenholme's theorem (1862) establishes (C_3) for every prime p >= 5; the converse asks whether any composite satisfies (C_3), (C_2), or (C_1). This Lean 4 + Mathlib formalization proves Jacobsthal's congruence w(n) \u2261 w(n/p) (mod p^(3a)) for prime p >= 5, its p = 3 analogue modulo 3^(3a - 1), the p = 2 doubling congruence modulo 4, prime-power reductions modulo p^6, prefilter exhaustiveness (oddness, radical congruence, Kummer/Lucas base-p digit conditions, and both search partitions) for composite (C_1) solutions, and an unconditional classification of every integer n having a prime factor p with cofactor n / p^(v_p(n)) in [2, 140]: via 647 kernel Pocklington certificates and Lucas checks, 27173 = 29 * 937 is the sole (C_1) solution, and none satisfies (C_2) or (C_3). For composite prime powers p^k (k >= 2, p < B), it proves (C_3) fails and (C_2) holds iff k = 2 and p in {16843, 2124679}, conditional on the search hypothesis below B. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers",
+  "description": "Let w(n) = C(2n - 1, n - 1), and let condition (C_r) be w(n) ≡ 1 (mod n^r). Wolstenholme's theorem (1862) establishes (C_3) for every prime p >= 5; the converse asks whether any composite satisfies (C_3), (C_2), or (C_1). This Lean 4 + Mathlib formalization proves Jacobsthal's congruence w(n) ≡ w(n/p) (mod p^(3a)) for prime p >= 5, its p = 3 analogue modulo 3^(3a - 1), the p = 2 doubling congruence modulo 4, prime-power reductions modulo p^6, prefilter exhaustiveness (oddness, radical congruence, Kummer/Lucas base-p digit conditions, and both search partitions) for composite (C_1) solutions, and an unconditional classification of every integer n having a prime factor p with cofactor n / p^(v_p(n)) in [2, 140]: via 647 kernel Pocklington certificates and Lucas checks, 27173 = 29 * 937 is the sole (C_1) solution, and none satisfies (C_2) or (C_3). For composite prime powers p^k (k >= 2, p < B), it proves (C_3) fails and (C_2) holds iff k = 2 and p in {16843, 2124679}, conditional on the search hypothesis below B. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -19,6 +19,11 @@
     "Wolstenholme's theorem"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24739839",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers",
       "relation": "isSupplementTo",

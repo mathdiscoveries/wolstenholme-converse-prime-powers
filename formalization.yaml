@@ -18,12 +18,12 @@ sources:
   - title: "Converse of Wolstenholme's Theorem: Prime-Power Reductions and All-Prime-Power Family Elimination for Cofactors 2 <= m <= 140"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers"
+    id: "https://doi.org/10.5281/zenodo.24739839"
     type: paper
-    location: "https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers"
+    location: "https://doi.org/10.5281/zenodo.24739839"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers."
   - title: "On certain properties of prime numbers"
     authors:
       - "Joseph Wolstenholme"
