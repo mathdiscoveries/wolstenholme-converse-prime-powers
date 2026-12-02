@@ -1,0 +1,323 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import WolstenholmeConversePrimePowers
+
+/-!
+# Axiom audit for `WolstenholmeConversePrimePowers`
+
+Prints the axioms of every theorem of the library. A clean audit shows only `propext`,
+`Classical.choice` and `Quot.sound` (or a subset): never `sorryAx`, `Lean.ofReduceBool` or
+`Lean.trustCompiler`.
+-/
+
+
+-- Basic.lean
+#print axioms WolstenholmeConversePrimePowers.w_zero
+#print axioms WolstenholmeConversePrimePowers.w_one
+#print axioms WolstenholmeConversePrimePowers.w_succ
+#print axioms WolstenholmeConversePrimePowers.two_mul_w
+#print axioms WolstenholmeConversePrimePowers.w_pos
+#print axioms WolstenholmeConversePrimePowers.three_le_w
+#print axioms WolstenholmeConversePrimePowers.succ_mul_w_succ
+#print axioms WolstenholmeConversePrimePowers.w_mul_factorial
+#print axioms WolstenholmeConversePrimePowers.w_mul_prod
+#print axioms WolstenholmeConversePrimePowers.mem_K
+#print axioms WolstenholmeConversePrimePowers.filter_dvd_Ico_eq_image
+#print axioms WolstenholmeConversePrimePowers.prod_Ico_split
+#print axioms WolstenholmeConversePrimePowers.card_K_mul
+#print axioms WolstenholmeConversePrimePowers.w_split
+
+-- Jacobsthal.lean
+#print axioms WolstenholmeConversePrimePowers.prod_one_add_mul
+#print axioms WolstenholmeConversePrimePowers.prod_add_eq
+#print axioms WolstenholmeConversePrimePowers.three_mul_sum_invSq
+#print axioms WolstenholmeConversePrimePowers.sum_range_eq_sum_zmod
+#print axioms WolstenholmeConversePrimePowers.sum_range_mul_periodic
+#print axioms WolstenholmeConversePrimePowers.sum_K_eq
+#print axioms WolstenholmeConversePrimePowers.three_mul_sum_K_invSq
+#print axioms WolstenholmeConversePrimePowers.sq_mul_sum_invSq_eq_zero
+#print axioms WolstenholmeConversePrimePowers.w_zmod_split
+#print axioms WolstenholmeConversePrimePowers.lemmaA
+#print axioms WolstenholmeConversePrimePowers.lemmaA_three
+#print axioms WolstenholmeConversePrimePowers.w_two_mul_zmod_four
+
+-- PrimePowers.lean
+#print axioms WolstenholmeConversePrimePowers.wolstenholme
+#print axioms WolstenholmeConversePrimePowers.mul_pow_succ_div
+#print axioms WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube
+#print axioms WolstenholmeConversePrimePowers.w_mul_pow_modEq_six
+#print axioms WolstenholmeConversePrimePowers.w_pow_modEq_six
+#print axioms WolstenholmeConversePrimePowers.passesC_sq_two_iff
+#print axioms WolstenholmeConversePrimePowers.passesC_sq_three_iff
+#print axioms WolstenholmeConversePrimePowers.passesC_pow_imp
+#print axioms WolstenholmeConversePrimePowers.passesC_pow_two_imp_wolstenholme
+#print axioms WolstenholmeConversePrimePowers.passesC_pow_one
+#print axioms WolstenholmeConversePrimePowers.w_two
+#print axioms WolstenholmeConversePrimePowers.w_three
+#print axioms WolstenholmeConversePrimePowers.w_two_mul_mod_four
+#print axioms WolstenholmeConversePrimePowers.two_dvd_w_of_odd
+#print axioms WolstenholmeConversePrimePowers.two_dvd_w_two_pow_mul
+#print axioms WolstenholmeConversePrimePowers.w_mod_four_ne_one
+#print axioms WolstenholmeConversePrimePowers.not_passesC_of_even
+#print axioms WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul
+#print axioms WolstenholmeConversePrimePowers.w_three_pow_modEq
+#print axioms WolstenholmeConversePrimePowers.not_passesC_three_pow
+#print axioms WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine
+#print axioms WolstenholmeConversePrimePowers.w_mul_three_pow_modEq
+
+-- Families.lean
+#print axioms WolstenholmeConversePrimePowers.prime_dvd_w_of_lt_of_le
+#print axioms WolstenholmeConversePrimePowers.two_mul_lt_of_dvd_w_sub_one
+#print axioms WolstenholmeConversePrimePowers.modEq_one_iff_dvd_sub_one
+#print axioms WolstenholmeConversePrimePowers.lemmaB
+#print axioms WolstenholmeConversePrimePowers.lemmaB_bounds
+#print axioms WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC
+#print axioms WolstenholmeConversePrimePowers.lemmaB_prime
+#print axioms WolstenholmeConversePrimePowers.not_passesC_one_of_even_mul
+#print axioms WolstenholmeConversePrimePowers.familyT2_C23_of_noSq
+#print axioms WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq
+#print axioms WolstenholmeConversePrimePowers.passesC_one_mul_prime_iff
+
+-- Kernel.lean
+#print axioms WolstenholmeConversePrimePowers.prodTree_eq
+#print axioms WolstenholmeConversePrimePowers.prodTreeMod_eq
+#print axioms WolstenholmeConversePrimePowers.w_mul_prod_range
+#print axioms WolstenholmeConversePrimePowers.w_eq_wFast
+#print axioms WolstenholmeConversePrimePowers.not_w_modEq_one_of_prodTreeMod
+#print axioms WolstenholmeConversePrimePowers.w_modEq_one_of_prodTreeMod
+#print axioms WolstenholmeConversePrimePowers.prodTreeMod_mod_of_dvd
+#print axioms WolstenholmeConversePrimePowers.w_modEq_one_of_residues
+#print axioms WolstenholmeConversePrimePowers.not_w_modEq_one_of_residues
+#print axioms WolstenholmeConversePrimePowers.prodTreeMod_append
+#print axioms WolstenholmeConversePrimePowers.prodTreeMod_step
+
+-- Witnesses.lean
+#print axioms WolstenholmeConversePrimePowers.w_eq_div
+#print axioms WolstenholmeConversePrimePowers.w_four
+#print axioms WolstenholmeConversePrimePowers.w_five
+#print axioms WolstenholmeConversePrimePowers.w_six
+#print axioms WolstenholmeConversePrimePowers.w_seven
+#print axioms WolstenholmeConversePrimePowers.w_eight
+#print axioms WolstenholmeConversePrimePowers.w_nine
+#print axioms WolstenholmeConversePrimePowers.w_ten
+#print axioms WolstenholmeConversePrimePowers.w_eleven
+#print axioms WolstenholmeConversePrimePowers.w_twelve
+#print axioms WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three
+#print axioms WolstenholmeConversePrimePowers.w_nine_modEq_w_three
+#print axioms WolstenholmeConversePrimePowers.not_w_four_modEq_w_two
+#print axioms WolstenholmeConversePrimePowers.noSq_of_check
+#print axioms WolstenholmeConversePrimePowers.noLargeSqFactor_of_check
+#print axioms WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve
+#print axioms WolstenholmeConversePrimePowers.w_37_mod_9
+#print axioms WolstenholmeConversePrimePowers.w_73_mod_9
+#print axioms WolstenholmeConversePrimePowers.w_53_mod_11
+#print axioms WolstenholmeConversePrimePowers.not_passesC_one_odd_le_eleven
+#print axioms WolstenholmeConversePrimePowers.familyT2_le_twelve
+#print axioms WolstenholmeConversePrimePowers.w_29_mod_937
+#print axioms WolstenholmeConversePrimePowers.w_29_mod_937_sq
+#print axioms WolstenholmeConversePrimePowers.w_937_mod_29
+#print axioms WolstenholmeConversePrimePowers.passesC_27173
+#print axioms WolstenholmeConversePrimePowers.not_passesC_27173_two
+#print axioms WolstenholmeConversePrimePowers.not_prime_27173
+
+-- SmallPrimeFamilies.lean
+#print axioms WolstenholmeConversePrimePowers.passesC_one_of_passesC
+#print axioms WolstenholmeConversePrimePowers.mod_eq_one_of_passesC_one
+#print axioms WolstenholmeConversePrimePowers.t2pp_all_lo
+#print axioms WolstenholmeConversePrimePowers.t2pp_all_mid
+#print axioms WolstenholmeConversePrimePowers.t2pp_all_hi
+#print axioms WolstenholmeConversePrimePowers.t2ppOK_of_table
+#print axioms WolstenholmeConversePrimePowers.t2pp_table
+#print axioms WolstenholmeConversePrimePowers.familyT2pp
+#print axioms WolstenholmeConversePrimePowers.t2ppp_all
+#print axioms WolstenholmeConversePrimePowers.t2ppp_table
+#print axioms WolstenholmeConversePrimePowers.familyT2ppp
+#print axioms WolstenholmeConversePrimePowers.familyTwo
+
+-- PrimeCert.lean
+#print axioms WolstenholmeConversePrimePowers.prod_range_one_add_eq_factorial
+#print axioms WolstenholmeConversePrimePowers.coprime_prod_prime_pow
+#print axioms WolstenholmeConversePrimePowers.prime_16843
+#print axioms WolstenholmeConversePrimePowers.res1_16843
+#print axioms WolstenholmeConversePrimePowers.res2_16843
+#print axioms WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four
+#print axioms WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five
+
+-- PrimeCertLarge.lean
+#print axioms WolstenholmeConversePrimePowers.prime_2124679
+#print axioms WolstenholmeConversePrimePowers.pclA_c0
+#print axioms WolstenholmeConversePrimePowers.pclA_c1
+#print axioms WolstenholmeConversePrimePowers.pclA_c2
+#print axioms WolstenholmeConversePrimePowers.pclA_c3
+#print axioms WolstenholmeConversePrimePowers.pclA_c4
+#print axioms WolstenholmeConversePrimePowers.pclA_c5
+#print axioms WolstenholmeConversePrimePowers.pclA_c6
+#print axioms WolstenholmeConversePrimePowers.pclA_c7
+#print axioms WolstenholmeConversePrimePowers.pclA_c8
+#print axioms WolstenholmeConversePrimePowers.pclA_c9
+#print axioms WolstenholmeConversePrimePowers.pclA_c10
+#print axioms WolstenholmeConversePrimePowers.pclA_c11
+#print axioms WolstenholmeConversePrimePowers.pclA_c12
+#print axioms WolstenholmeConversePrimePowers.pclA_c13
+#print axioms WolstenholmeConversePrimePowers.pclA_c14
+#print axioms WolstenholmeConversePrimePowers.pclA_c15
+#print axioms WolstenholmeConversePrimePowers.pclA_c16
+#print axioms WolstenholmeConversePrimePowers.pclA_c17
+#print axioms WolstenholmeConversePrimePowers.pclA_c18
+#print axioms WolstenholmeConversePrimePowers.pclA_c19
+#print axioms WolstenholmeConversePrimePowers.pclA_c20
+#print axioms WolstenholmeConversePrimePowers.pclA_c21
+#print axioms WolstenholmeConversePrimePowers.pclA_c22
+#print axioms WolstenholmeConversePrimePowers.pclA_c23
+#print axioms WolstenholmeConversePrimePowers.pclA_c24
+#print axioms WolstenholmeConversePrimePowers.pclA_c25
+#print axioms WolstenholmeConversePrimePowers.pclA_c26
+#print axioms WolstenholmeConversePrimePowers.pclA_c27
+#print axioms WolstenholmeConversePrimePowers.pclA_c28
+#print axioms WolstenholmeConversePrimePowers.pclA_c29
+#print axioms WolstenholmeConversePrimePowers.pclA_c30
+#print axioms WolstenholmeConversePrimePowers.pclA_s2
+#print axioms WolstenholmeConversePrimePowers.pclA_s3
+#print axioms WolstenholmeConversePrimePowers.pclA_s4
+#print axioms WolstenholmeConversePrimePowers.pclA_s5
+#print axioms WolstenholmeConversePrimePowers.pclA_s6
+#print axioms WolstenholmeConversePrimePowers.pclA_s7
+#print axioms WolstenholmeConversePrimePowers.pclA_s8
+#print axioms WolstenholmeConversePrimePowers.pclA_s9
+#print axioms WolstenholmeConversePrimePowers.pclA_s10
+#print axioms WolstenholmeConversePrimePowers.pclA_s11
+#print axioms WolstenholmeConversePrimePowers.pclA_s12
+#print axioms WolstenholmeConversePrimePowers.pclA_s13
+#print axioms WolstenholmeConversePrimePowers.pclA_s14
+#print axioms WolstenholmeConversePrimePowers.pclA_s15
+#print axioms WolstenholmeConversePrimePowers.pclA_s16
+#print axioms WolstenholmeConversePrimePowers.pclA_s17
+#print axioms WolstenholmeConversePrimePowers.pclA_s18
+#print axioms WolstenholmeConversePrimePowers.pclA_s19
+#print axioms WolstenholmeConversePrimePowers.pclA_s20
+#print axioms WolstenholmeConversePrimePowers.pclA_s21
+#print axioms WolstenholmeConversePrimePowers.pclA_s22
+#print axioms WolstenholmeConversePrimePowers.pclA_s23
+#print axioms WolstenholmeConversePrimePowers.pclA_s24
+#print axioms WolstenholmeConversePrimePowers.pclA_s25
+#print axioms WolstenholmeConversePrimePowers.pclA_s26
+#print axioms WolstenholmeConversePrimePowers.pclA_s27
+#print axioms WolstenholmeConversePrimePowers.pclA_s28
+#print axioms WolstenholmeConversePrimePowers.pclA_s29
+#print axioms WolstenholmeConversePrimePowers.pclA_s30
+#print axioms WolstenholmeConversePrimePowers.pclB_c0
+#print axioms WolstenholmeConversePrimePowers.pclB_c1
+#print axioms WolstenholmeConversePrimePowers.pclB_c2
+#print axioms WolstenholmeConversePrimePowers.pclB_c3
+#print axioms WolstenholmeConversePrimePowers.pclB_c4
+#print axioms WolstenholmeConversePrimePowers.pclB_c5
+#print axioms WolstenholmeConversePrimePowers.pclB_c6
+#print axioms WolstenholmeConversePrimePowers.pclB_c7
+#print axioms WolstenholmeConversePrimePowers.pclB_c8
+#print axioms WolstenholmeConversePrimePowers.pclB_c9
+#print axioms WolstenholmeConversePrimePowers.pclB_c10
+#print axioms WolstenholmeConversePrimePowers.pclB_c11
+#print axioms WolstenholmeConversePrimePowers.pclB_c12
+#print axioms WolstenholmeConversePrimePowers.pclB_c13
+#print axioms WolstenholmeConversePrimePowers.pclB_c14
+#print axioms WolstenholmeConversePrimePowers.pclB_c15
+#print axioms WolstenholmeConversePrimePowers.pclB_c16
+#print axioms WolstenholmeConversePrimePowers.pclB_c17
+#print axioms WolstenholmeConversePrimePowers.pclB_c18
+#print axioms WolstenholmeConversePrimePowers.pclB_c19
+#print axioms WolstenholmeConversePrimePowers.pclB_c20
+#print axioms WolstenholmeConversePrimePowers.pclB_c21
+#print axioms WolstenholmeConversePrimePowers.pclB_c22
+#print axioms WolstenholmeConversePrimePowers.pclB_c23
+#print axioms WolstenholmeConversePrimePowers.pclB_c24
+#print axioms WolstenholmeConversePrimePowers.pclB_c25
+#print axioms WolstenholmeConversePrimePowers.pclB_c26
+#print axioms WolstenholmeConversePrimePowers.pclB_c27
+#print axioms WolstenholmeConversePrimePowers.pclB_c28
+#print axioms WolstenholmeConversePrimePowers.pclB_c29
+#print axioms WolstenholmeConversePrimePowers.pclB_c30
+#print axioms WolstenholmeConversePrimePowers.pclB_s2
+#print axioms WolstenholmeConversePrimePowers.pclB_s3
+#print axioms WolstenholmeConversePrimePowers.pclB_s4
+#print axioms WolstenholmeConversePrimePowers.pclB_s5
+#print axioms WolstenholmeConversePrimePowers.pclB_s6
+#print axioms WolstenholmeConversePrimePowers.pclB_s7
+#print axioms WolstenholmeConversePrimePowers.pclB_s8
+#print axioms WolstenholmeConversePrimePowers.pclB_s9
+#print axioms WolstenholmeConversePrimePowers.pclB_s10
+#print axioms WolstenholmeConversePrimePowers.pclB_s11
+#print axioms WolstenholmeConversePrimePowers.pclB_s12
+#print axioms WolstenholmeConversePrimePowers.pclB_s13
+#print axioms WolstenholmeConversePrimePowers.pclB_s14
+#print axioms WolstenholmeConversePrimePowers.pclB_s15
+#print axioms WolstenholmeConversePrimePowers.pclB_s16
+#print axioms WolstenholmeConversePrimePowers.pclB_s17
+#print axioms WolstenholmeConversePrimePowers.pclB_s18
+#print axioms WolstenholmeConversePrimePowers.pclB_s19
+#print axioms WolstenholmeConversePrimePowers.pclB_s20
+#print axioms WolstenholmeConversePrimePowers.pclB_s21
+#print axioms WolstenholmeConversePrimePowers.pclB_s22
+#print axioms WolstenholmeConversePrimePowers.pclB_s23
+#print axioms WolstenholmeConversePrimePowers.pclB_s24
+#print axioms WolstenholmeConversePrimePowers.pclB_s25
+#print axioms WolstenholmeConversePrimePowers.pclB_s26
+#print axioms WolstenholmeConversePrimePowers.pclB_s27
+#print axioms WolstenholmeConversePrimePowers.pclB_s28
+#print axioms WolstenholmeConversePrimePowers.pclB_s29
+#print axioms WolstenholmeConversePrimePowers.pclB_s30
+#print axioms WolstenholmeConversePrimePowers.res1_2124679
+#print axioms WolstenholmeConversePrimePowers.res2_2124679
+#print axioms WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four
+#print axioms WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five
+
+-- Pocklington.lean
+#print axioms WolstenholmeConversePrimePowers.tdAux_sound
+#print axioms WolstenholmeConversePrimePowers.tdPrime_sound
+#print axioms WolstenholmeConversePrimePowers.powModAux_eq
+#print axioms WolstenholmeConversePrimePowers.powMod_eq
+#print axioms WolstenholmeConversePrimePowers.pocklington
+#print axioms WolstenholmeConversePrimePowers.mem_of_prime_dvd_fprod
+#print axioms WolstenholmeConversePrimePowers.pockOK_sound
+#print axioms WolstenholmeConversePrimePowers.certs_sound
+#print axioms WolstenholmeConversePrimePowers.smallChoose_eq
+#print axioms WolstenholmeConversePrimePowers.lucasAux_eq
+#print axioms WolstenholmeConversePrimePowers.lucasMod_eq
+
+-- T2Cert.lean
+#print axioms WolstenholmeConversePrimePowers.pockCerts0_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts1_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts2_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts3_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts4_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts5_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts6_ok
+#print axioms WolstenholmeConversePrimePowers.pockCerts_ok
+#print axioms WolstenholmeConversePrimePowers.isCertPrime_sound
+#print axioms WolstenholmeConversePrimePowers.t2Table_keys
+#print axioms WolstenholmeConversePrimePowers.t2Table_ok
+#print axioms WolstenholmeConversePrimePowers.row_of_le
+#print axioms WolstenholmeConversePrimePowers.noLargeSqFactor_le_140
+#print axioms WolstenholmeConversePrimePowers.step5_le_140
+#print axioms WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul
+
+-- External.lean
+#print axioms WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six
+#print axioms WolstenholmeConversePrimePowers.passesC_mono
+#print axioms WolstenholmeConversePrimePowers.not_modEq_six_of_special
+#print axioms WolstenholmeConversePrimePowers.corollary2
+#print axioms WolstenholmeConversePrimePowers.familyT2
+#print axioms WolstenholmeConversePrimePowers.cofactor_le_140
+
+-- Prefilter.lean
+#print axioms WolstenholmeConversePrimePowers.rad_dvd_self
+#print axioms WolstenholmeConversePrimePowers.odd_of_passesC_one_composite
+#print axioms WolstenholmeConversePrimePowers.digits_two_mul_lt_of_not_dvd_choose
+#print axioms WolstenholmeConversePrimePowers.choose_two_mul_modEq_digits
+#print axioms WolstenholmeConversePrimePowers.w_modEq_one_iff_digits
+#print axioms WolstenholmeConversePrimePowers.w_modEq_one_rad_iff
+#print axioms WolstenholmeConversePrimePowers.prefilter_exhaustiveness

@@ -1,0 +1,3233 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "WolstenholmeConversePrimePowers/Verify.lean",
+  "declarations_verified": 280,
+  "axioms_stdout_sha256": "fd79de62f4899f6a3c241f265b556f2ecb48fee6ef3a868b5b96d23daef75419",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 59,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+      "snippet": "def NoLargeSqFactor (m : ℕ) : Prop := ∀ p, p.Prime → 2 * m < p → ¬ p ^ 2 ∣ w m - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 282,
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.cofactor_le_140",
+      "snippet": "(h2 : 2 ≤ n / p ^ n.factorization p) (h140 : n / p ^ n.factorization p ≤ 140) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 74,
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA",
+      "snippet": "w n ≡ w (n / p) [MOD p ^ (3 * a)]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 79,
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "snippet": "w n ≡ w (n / 3) [MOD 3 ^ (3 * a - 1)]",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 79,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "snippet": "w n ≡ w (n / 3) [MOD 3 ^ (3 * a - 1)]",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 180,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB",
+      "snippet": "w (m * p) ≡ 1 [MOD p ^ r] ↔ p ^ r ∣ w m - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 185,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+      "snippet": "(hr : 1 ≤ r) (hd : p ^ r ∣ w m - 1) : 2 * m < p ∧ p ^ r ≤ w m - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 190,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_prime",
+      "snippet": "(h : PassesC (m * p ^ k) 1) : p ^ 2 ∣ w m - 1 ∧ 2 * m < p",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 195,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+      "snippet": "(h : PassesC (m * p ^ k) r) : p ^ min (r * k) 3 ∣ w m - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 269,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.step5_le_140",
+      "snippet": "(hd : p ∣ w m - 1) (hw : w (m * p) ≡ 1 [MOD m]) : m = 29 ∧ p = 937",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 53,
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.w",
+      "snippet": "def w (n : ℕ) : ℕ := Nat.choose (2 * n - 1) (n - 1)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 45,
+    "exact_lean_claims": 44,
+    "lean_coverage_pct": 97.8,
+    "counts_by_fidelity": {
+      "exact": 44,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 1
+    },
+    "g11_summary": "44 of 45 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": [],
+    "unformalized_claims": [
+      {
+        "claim_id": "E1",
+        "fidelity": "unformalized",
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "Proposition 45 is an empirical sweep of every integer in (1, 2 x 10^13]: 9,324,104,090,729 odd composites plus the powers 2^k (2 <= k <= 44), with 317,622 prefilter survivors, run by two independent C/Python programs (t3a, re-closed row for row by t3b). Kernel evaluation of a single residue w(p) mod p^4 at p = 2124679 already peaks near 19 GiB, so a sweep of 2 x 10^13 integers exceeds Lean kernel evaluation scale by many orders of magnitude. The mathematics that makes the sweep exhaustive (oddness, mod rad(n), Kummer/Lucas digit conditions, both enumeration partitions) is proved unconditionally in Lean as prefilter_exhaustiveness (C43), and even non-powers-of-two are excluded in Lean by not_passesC_one_two_pow_mul (C15); only the execution itself is outside Lean. Documented in WolstenholmeConversePrimePowers/BARRIERS.md section 2."
+      }
+    ]
+  },
+  "fidelity_evidence_sha256": "11d1d69a480eefc93aa5ab46a53cd420d1a6b9ec43faee6846f18c67a8ce22b5",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "WolstenholmeConversePrimePowers.w_two": "Eq (WolstenholmeConversePrimePowers.w 2) 3",
+      "WolstenholmeConversePrimePowers.w_three": "Eq (WolstenholmeConversePrimePowers.w 3) 10",
+      "WolstenholmeConversePrimePowers.t2Table_keys": "Eq (List.map Prod.fst WolstenholmeConversePrimePowers.t2Table) (List.range' 2 139)",
+      "WolstenholmeConversePrimePowers.w_zero": "Eq (WolstenholmeConversePrimePowers.w 0) 1",
+      "WolstenholmeConversePrimePowers.w_one": "Eq (WolstenholmeConversePrimePowers.w 1) 1",
+      "WolstenholmeConversePrimePowers.w_succ": "∀ (n : Nat), Eq (WolstenholmeConversePrimePowers.w (instHAdd.hAdd n 1)) ((instHAdd.hAdd (instHMul.hMul 2 n) 1).choose n)",
+      "WolstenholmeConversePrimePowers.two_mul_w": "∀ {n : Nat}, instLENat.le 1 n → Eq (instHMul.hMul 2 (WolstenholmeConversePrimePowers.w n)) n.centralBinom",
+      "WolstenholmeConversePrimePowers.w_pos": "∀ (n : Nat), instLTNat.lt 0 (WolstenholmeConversePrimePowers.w n)",
+      "WolstenholmeConversePrimePowers.three_le_w": "∀ {m : Nat}, instLENat.le 2 m → instLENat.le 3 (WolstenholmeConversePrimePowers.w m)",
+      "WolstenholmeConversePrimePowers.succ_mul_w_succ": "∀ {m : Nat},   instLENat.le 1 m →     Eq (instHMul.hMul (instHAdd.hAdd m 1) (WolstenholmeConversePrimePowers.w (instHAdd.hAdd m 1)))       (instHMul.hMul (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul 2 m) 1)) (WolstenholmeConversePrimePowers.w m))",
+      "WolstenholmeConversePrimePowers.w_mul_factorial": "∀ {n : Nat},   instLENat.le 1 n →     Eq (instHMul.hMul (instHMul.hMul (WolstenholmeConversePrimePowers.w n) (instHSub.hSub n 1).factorial) n.factorial)       (instHSub.hSub (instHMul.hMul 2 n) 1).factorial",
+      "WolstenholmeConversePrimePowers.w_mul_prod": "∀ {n : Nat},   instLENat.le 1 n →     Eq (instHMul.hMul (WolstenholmeConversePrimePowers.w n) ((Finset.Ico 1 n).prod fun k => k))       ((Finset.Ico 1 n).prod fun k => instHAdd.hAdd n k)",
+      "WolstenholmeConversePrimePowers.mem_K": "∀ {p n k : Nat},   Iff (SetLike.instMembership.mem (WolstenholmeConversePrimePowers.K p n) k)     (And (instLENat.le 1 k) (And (instLTNat.lt k n) (Not (Nat.instDvd.dvd p k))))",
+      "WolstenholmeConversePrimePowers.filter_dvd_Ico_eq_image": "∀ {p m : Nat},   instLTNat.lt 0 p →     Eq (Finset.filter (fun k => Nat.instDvd.dvd p k) (Finset.Ico 1 (instHMul.hMul p m)))       (Finset.image (fun j => instHMul.hMul p j) (Finset.Ico 1 m))",
+      "WolstenholmeConversePrimePowers.prod_Ico_split": "∀ {M : Type u_1} [inst : CommMonoid M] {p m : Nat},   instLTNat.lt 0 p →     ∀ (f : Nat → M),       Eq ((Finset.Ico 1 (instHMul.hMul p m)).prod fun k => f k)         (instHMul.hMul ((Finset.Ico 1 m).prod fun j => f (instHMul.hMul p j))           ((WolstenholmeConversePrimePowers.K p (instHMul.hMul p m)).prod fun k => f k))",
+      "WolstenholmeConversePrimePowers.card_K_mul": "∀ {p m : Nat},   instLTNat.lt 0 p →     instLENat.le 1 m →       Eq (WolstenholmeConversePrimePowers.K p (instHMul.hMul p m)).card (instHSub.hSub (instHMul.hMul p m) m)",
+      "WolstenholmeConversePrimePowers.w_split": "∀ {p m : Nat},   instLTNat.lt 0 p →     instLENat.le 1 m →       Eq         (instHMul.hMul (WolstenholmeConversePrimePowers.w (instHMul.hMul p m))           ((WolstenholmeConversePrimePowers.K p (instHMul.hMul p m)).prod fun k => k))         (instHMul.hMul (WolstenholmeConversePrimePowers.w m)           ((WolstenholmeConversePrimePowers.K p (instHMul.hMul p m)).prod fun k => instHAdd.hAdd (instHMul.hMul p m) k))",
+      "WolstenholmeConversePrimePowers.prod_one_add_mul": "∀ {R : Type u_1} [inst : CommRing R] (s : Finset Nat) (t : R) (f : Nat → R),   Exists fun c =>     Eq (s.prod fun i => instHAdd.hAdd 1 (instHMul.hMul t (f i)))       (instHAdd.hAdd (instHAdd.hAdd 1 (instHMul.hMul t (s.sum fun i => f i))) (instHMul.hMul (instHPow.hPow t 2) c))",
+      "WolstenholmeConversePrimePowers.prod_add_eq": "∀ {M n : Nat} (S : Finset Nat),   (∀ (k : Nat), SetLike.instMembership.mem S k → IsUnit k.cast) →     (∀ (k : Nat),         SetLike.instMembership.mem S k → And (instLENat.le k n) (SetLike.instMembership.mem S (instHSub.hSub n k))) →       Eq (instHPow.hPow n.cast 4) 0 →         Eq (instHMul.hMul (instHPow.hPow n.cast 2) (S.sum fun k => instHPow.hPow ((ZMod.instInv M).inv k.cast) 2)) 0 →           Eq (S.prod fun k => instHAdd.hAdd n.cast k.cast)             (instHMul.hMul (instHPow.hPow (-1) S.card) (S.prod fun k => k.cast))",
+      "WolstenholmeConversePrimePowers.three_mul_sum_invSq": "∀ {q : Nat} [inst : NeZero q],   IsUnit 2 → Eq (instHMul.hMul 3 (Finset.univ.sum fun x => WolstenholmeConversePrimePowers.invSq x)) 0",
+      "WolstenholmeConversePrimePowers.sum_range_eq_sum_zmod": "∀ {q : Nat} [inst : NeZero q] (f : ZMod q → ZMod q),   Eq ((Finset.range q).sum fun k => f k.cast) (Finset.univ.sum fun x => f x)",
+      "WolstenholmeConversePrimePowers.sum_range_mul_periodic": "∀ {q : Nat} (f : ZMod q → ZMod q) (u : Nat),   Eq ((Finset.range (instHMul.hMul q u)).sum fun k => f k.cast)     (instHSMul.hSMul u ((Finset.range q).sum fun k => f k.cast))",
+      "WolstenholmeConversePrimePowers.sum_K_eq": "∀ {p a n : Nat},   Nat.Prime p →     instLTNat.lt 0 a →       ∀ (f : ZMod (instHPow.hPow p a) → ZMod (instHPow.hPow p a)),         Eq ((WolstenholmeConversePrimePowers.K p n).sum fun k => f k.cast)           ((Finset.range n).sum fun k => ite (IsUnit k.cast) (f k.cast) 0)",
+      "WolstenholmeConversePrimePowers.three_mul_sum_K_invSq": "∀ {p a n : Nat},   Nat.Prime p →     Ne p 2 →       instLTNat.lt 0 a →         Nat.instDvd.dvd (instHPow.hPow p a) n →           Eq             (instHMul.hMul 3               ((WolstenholmeConversePrimePowers.K p n).sum fun k =>                 instHPow.hPow ((ZMod.instInv (instHPow.hPow p a)).inv k.cast) 2))             0",
+      "WolstenholmeConversePrimePowers.sq_mul_sum_invSq_eq_zero": "∀ {p a n M : Nat},   Nat.Prime p →     Ne p 2 →       instLTNat.lt 0 a →         Nat.instDvd.dvd (instHPow.hPow p a) n →           Nat.instDvd.dvd (instHPow.hPow p a) M →             ∀ [NeZero M],               (∀ (k : Nat), SetLike.instMembership.mem (WolstenholmeConversePrimePowers.K p n) k → IsUnit k.cast) →                 (∀ (v : Nat),                     Nat.instDvd.dvd (instHPow.hPow p a) (instHMul.hMul 3 v) →                       Nat.instDvd.dvd M (instHMul.hMul (instHPow.hPow n 2) v)) →                   Eq                     (instHMul.hMul (instHPow.hPow n.cast 2)                       ((WolstenholmeConversePrimePowers.K p n).sum fun k =>                         instHPow.hPow ((ZMod.instInv M).inv k.cast) 2))                     0",
+      "WolstenholmeConversePrimePowers.w_zmod_split": "∀ {p m M : Nat},   Nat.Prime p →     instLENat.le 1 m →       (∀ (k : Nat), Not (Nat.instDvd.dvd p k) → IsUnit k.cast) →         Eq (instHPow.hPow (instHMul.hMul p m).cast 4) 0 →           Eq               (instHMul.hMul (instHPow.hPow (instHMul.hMul p m).cast 2)                 ((WolstenholmeConversePrimePowers.K p (instHMul.hMul p m)).sum fun k =>                   instHPow.hPow ((ZMod.instInv M).inv k.cast) 2))               0 →             Eq (WolstenholmeConversePrimePowers.w (instHMul.hMul p m)).cast               (instHMul.hMul (instHPow.hPow (-1) (instHSub.hSub (instHMul.hMul p m) m))                 (WolstenholmeConversePrimePowers.w m).cast)",
+      "WolstenholmeConversePrimePowers.lemmaA": "∀ {p a n : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 1 a →         Nat.instDvd.dvd (instHPow.hPow p a) n →           (instHPow.hPow p (instHMul.hMul 3 a)).ModEq (WolstenholmeConversePrimePowers.w n)             (WolstenholmeConversePrimePowers.w (instHDiv.hDiv n p))",
+      "WolstenholmeConversePrimePowers.lemmaA_three": "∀ {a n : Nat},   instLENat.le 1 a →     Nat.instDvd.dvd (instHPow.hPow 3 a) n →       (instHPow.hPow 3 (instHSub.hSub (instHMul.hMul 3 a) 1)).ModEq (WolstenholmeConversePrimePowers.w n)         (WolstenholmeConversePrimePowers.w (instHDiv.hDiv n 3))",
+      "WolstenholmeConversePrimePowers.w_two_mul_zmod_four": "∀ {m : Nat},   instLENat.le 1 m →     Eq (WolstenholmeConversePrimePowers.w (instHMul.hMul 2 m)).cast       (instHMul.hMul (instHPow.hPow (-1) m) (WolstenholmeConversePrimePowers.w m).cast)",
+      "WolstenholmeConversePrimePowers.wolstenholme": "∀ {p : Nat}, Nat.Prime p → instLENat.le 5 p → (instHPow.hPow p 3).ModEq (WolstenholmeConversePrimePowers.w p) 1",
+      "WolstenholmeConversePrimePowers.mul_pow_succ_div": "∀ {p : Nat},   instLTNat.lt 0 p →     ∀ (m k : Nat),       Eq (instHDiv.hDiv (instHMul.hMul m (instHPow.hPow p (instHAdd.hAdd k 1))) p) (instHMul.hMul m (instHPow.hPow p k))",
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": "∀ {p : Nat},   Nat.Prime p →     instLENat.le 5 p →       ∀ (m k : Nat),         (instHPow.hPow p 3).ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul m (instHPow.hPow p k)))           (WolstenholmeConversePrimePowers.w m)",
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_six": "∀ {p : Nat},   Nat.Prime p →     instLENat.le 5 p →       ∀ (m : Nat) {k : Nat},         instLENat.le 1 k →           (instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul m (instHPow.hPow p k)))             (WolstenholmeConversePrimePowers.w (instHMul.hMul m p))",
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": "∀ {p : Nat},   Nat.Prime p →     instLENat.le 5 p →       ∀ {k : Nat},         instLENat.le 1 k →           (instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w (instHPow.hPow p k))             (WolstenholmeConversePrimePowers.w p)",
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": "∀ {p : Nat},   Nat.Prime p →     instLENat.le 5 p →       Iff (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p 2) 2)         ((instHPow.hPow p 4).ModEq (WolstenholmeConversePrimePowers.w p) 1)",
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": "∀ {p : Nat},   Nat.Prime p →     instLENat.le 5 p →       Iff (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p 2) 3)         ((instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w p) 1)",
+      "WolstenholmeConversePrimePowers.passesC_pow_imp": "∀ {p k r : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 3 k →         instLENat.le 2 r →           WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) r →             (instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w p) 1",
+      "WolstenholmeConversePrimePowers.passesC_pow_two_imp_wolstenholme": "∀ {p k : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 2 k →         WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) 2 →           (instHPow.hPow p 4).ModEq (WolstenholmeConversePrimePowers.w p) 1",
+      "WolstenholmeConversePrimePowers.passesC_pow_one": "∀ {p k : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 1 k → instLENat.le k 3 → WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) 1",
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": "∀ {m : Nat},   instLENat.le 1 m →     And       (Even m →         Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w (instHMul.hMul 2 m)) 4)           (instHMod.hMod (WolstenholmeConversePrimePowers.w m) 4))       (Odd m →         Eq           (instHMod.hMod             (instHAdd.hAdd (WolstenholmeConversePrimePowers.w (instHMul.hMul 2 m))               (WolstenholmeConversePrimePowers.w m))             4)           0)",
+      "WolstenholmeConversePrimePowers.two_dvd_w_of_odd": "∀ {o : Nat}, Odd o → instLENat.le 3 o → Nat.instDvd.dvd 2 (WolstenholmeConversePrimePowers.w o)",
+      "WolstenholmeConversePrimePowers.two_dvd_w_two_pow_mul": "∀ {o : Nat},   Odd o →     instLENat.le 3 o →       ∀ (j : Nat), Nat.instDvd.dvd 2 (WolstenholmeConversePrimePowers.w (instHMul.hMul (instHPow.hPow 2 j) o))",
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": "∀ {n : Nat}, instLENat.le 2 n → Ne (instHMod.hMod (WolstenholmeConversePrimePowers.w n) 4) 1",
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": "∀ {n r : Nat},   Nat.instDvd.dvd 2 n → instLENat.le 2 n → instLENat.le 2 r → Not (WolstenholmeConversePrimePowers.PassesC n r)",
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": "∀ {o j : Nat},   Odd o →     instLENat.le 3 o →       instLENat.le 1 j → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul (instHPow.hPow 2 j) o) 1)",
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": "∀ {k : Nat}, instLENat.le 1 k → Nat.ModEq 243 (WolstenholmeConversePrimePowers.w (instHPow.hPow 3 k)) 10",
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": "∀ {k r : Nat},   instLENat.le 2 k →     instLENat.le 3 (instHMul.hMul k r) → Not (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow 3 k) r)",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": "∀ (m k : Nat),   Nat.ModEq 9 (WolstenholmeConversePrimePowers.w (instHMul.hMul m (instHPow.hPow 3 k)))     (WolstenholmeConversePrimePowers.w m)",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": "∀ (m : Nat) {k : Nat},   instLENat.le 1 k →     Nat.ModEq 243 (WolstenholmeConversePrimePowers.w (instHMul.hMul m (instHPow.hPow 3 k)))       (WolstenholmeConversePrimePowers.w (instHMul.hMul 3 m))",
+      "WolstenholmeConversePrimePowers.prime_dvd_w_of_lt_of_le": "∀ {p m : Nat},   Nat.Prime p →     Ne p 2 →       instLTNat.lt m p → instLENat.le p (instHMul.hMul 2 m) → Nat.instDvd.dvd p (WolstenholmeConversePrimePowers.w m)",
+      "WolstenholmeConversePrimePowers.two_mul_lt_of_dvd_w_sub_one": "∀ {p m : Nat},   Nat.Prime p →     Ne p 2 →       instLTNat.lt m p →         Nat.instDvd.dvd p (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) → instLTNat.lt (instHMul.hMul 2 m) p",
+      "WolstenholmeConversePrimePowers.modEq_one_iff_dvd_sub_one": "∀ {q x : Nat}, instLENat.le 1 x → Iff (q.ModEq x 1) (Nat.instDvd.dvd q (instHSub.hSub x 1))",
+      "WolstenholmeConversePrimePowers.lemmaB": "∀ {p m r : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le r 3 →         Iff ((instHPow.hPow p r).ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul m p)) 1)           (Nat.instDvd.dvd (instHPow.hPow p r) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1))",
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": "∀ {p m r : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 2 m →         instLTNat.lt m p →           instLENat.le 1 r →             Nat.instDvd.dvd (instHPow.hPow p r) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) →               And (instLTNat.lt (instHMul.hMul 2 m) p)                 (instLENat.le (instHPow.hPow p r) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1))",
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": "∀ {p m k r : Nat},   Nat.Prime p →     instLENat.le 5 p →       WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) r →         Nat.instDvd.dvd (instHPow.hPow p (instMinNat.min (instHMul.hMul r k) 3))           (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1)",
+      "WolstenholmeConversePrimePowers.lemmaB_prime": "∀ {p m k : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLTNat.lt m p →         instLENat.le 2 k →           WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1 →             And (Nat.instDvd.dvd (instHPow.hPow p 2) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1))               (instLTNat.lt (instHMul.hMul 2 m) p)",
+      "WolstenholmeConversePrimePowers.not_passesC_one_of_even_mul": "∀ {m p k : Nat},   instLENat.le 1 m →     Even m →       Nat.Prime p →         Ne p 2 →           instLENat.le 1 k → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1)",
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": "∀ {m : Nat},   instLENat.le 2 m →     WolstenholmeConversePrimePowers.NoLargeSqFactor m →       ∀ {p k : Nat},         Nat.Prime p →           instLTNat.lt m p →             instLENat.le 1 k →               And (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 2))                 (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 3))",
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": "∀ {m : Nat},   instLENat.le 2 m →     WolstenholmeConversePrimePowers.NoLargeSqFactor m →       ∀ {p k : Nat},         Nat.Prime p →           instLTNat.lt m p →             instLENat.le 2 k → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1)",
+      "WolstenholmeConversePrimePowers.passesC_one_mul_prime_iff": "∀ {m p : Nat},   instLENat.le 1 m →     Nat.Prime p →       instLENat.le 5 p →         instLTNat.lt m p →           Iff (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m p) 1)             (And (Nat.instDvd.dvd p (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1))               (m.ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul m p)) 1))",
+      "WolstenholmeConversePrimePowers.prodTree_eq": "∀ (fuel a len : Nat),   Eq (WolstenholmeConversePrimePowers.prodTree fuel a len) ((Finset.range len).prod fun i => instHAdd.hAdd a i)",
+      "WolstenholmeConversePrimePowers.prodTreeMod_eq": "∀ (M fuel a len : Nat),   Eq (WolstenholmeConversePrimePowers.prodTreeMod M fuel a len)     (instHMod.hMod ((Finset.range len).prod fun i => instHAdd.hAdd a i) M)",
+      "WolstenholmeConversePrimePowers.w_mul_prod_range": "∀ {n : Nat},   instLENat.le 1 n →     Eq       (instHMul.hMul (WolstenholmeConversePrimePowers.w n)         ((Finset.range (instHSub.hSub n 1)).prod fun i => instHAdd.hAdd 1 i))       ((Finset.range (instHSub.hSub n 1)).prod fun i => instHAdd.hAdd (instHAdd.hAdd n 1) i)",
+      "WolstenholmeConversePrimePowers.w_eq_wFast": "∀ {n : Nat}, instLENat.le 1 n → Eq (WolstenholmeConversePrimePowers.w n) (WolstenholmeConversePrimePowers.wFast n)",
+      "WolstenholmeConversePrimePowers.not_w_modEq_one_of_prodTreeMod": "∀ {n M : Nat},   instLENat.le 1 n →     Ne (WolstenholmeConversePrimePowers.prodTreeMod M 64 1 (instHSub.hSub n 1))         (WolstenholmeConversePrimePowers.prodTreeMod M 64 (instHAdd.hAdd n 1) (instHSub.hSub n 1)) →       Not (M.ModEq (WolstenholmeConversePrimePowers.w n) 1)",
+      "WolstenholmeConversePrimePowers.w_modEq_one_of_prodTreeMod": "∀ {n M : Nat},   instLENat.le 1 n →     ((Finset.range (instHSub.hSub n 1)).prod fun i => instHAdd.hAdd 1 i).Coprime M →       Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 1 (instHSub.hSub n 1))           (WolstenholmeConversePrimePowers.prodTreeMod M 64 (instHAdd.hAdd n 1) (instHSub.hSub n 1)) →         M.ModEq (WolstenholmeConversePrimePowers.w n) 1",
+      "WolstenholmeConversePrimePowers.prodTreeMod_mod_of_dvd": "∀ {M M' : Nat},   Nat.instDvd.dvd M' M →     ∀ (fuel a len : Nat),       Eq (instHMod.hMod (WolstenholmeConversePrimePowers.prodTreeMod M fuel a len) M')         (WolstenholmeConversePrimePowers.prodTreeMod M' fuel a len)",
+      "WolstenholmeConversePrimePowers.w_modEq_one_of_residues": "∀ {n M M' c1 c2 : Nat},   instLENat.le 1 n →     Nat.instDvd.dvd M' M →       ((Finset.range (instHSub.hSub n 1)).prod fun i => instHAdd.hAdd 1 i).Coprime M' →         Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 1 (instHSub.hSub n 1)) c1 →           Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 (instHAdd.hAdd n 1) (instHSub.hSub n 1)) c2 →             Eq (instHMod.hMod c1 M') (instHMod.hMod c2 M') → M'.ModEq (WolstenholmeConversePrimePowers.w n) 1",
+      "WolstenholmeConversePrimePowers.not_w_modEq_one_of_residues": "∀ {n M c1 c2 : Nat},   instLENat.le 1 n →     Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 1 (instHSub.hSub n 1)) c1 →       Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 (instHAdd.hAdd n 1) (instHSub.hSub n 1)) c2 →         Ne c1 c2 → Not (M.ModEq (WolstenholmeConversePrimePowers.w n) 1)",
+      "WolstenholmeConversePrimePowers.prodTreeMod_append": "∀ (M fuel a l1 l2 : Nat),   Eq (WolstenholmeConversePrimePowers.prodTreeMod M fuel a (instHAdd.hAdd l1 l2))     (instHMod.hMod       (instHMul.hMul (WolstenholmeConversePrimePowers.prodTreeMod M fuel a l1)         (WolstenholmeConversePrimePowers.prodTreeMod M fuel (instHAdd.hAdd a l1) l2))       M)",
+      "WolstenholmeConversePrimePowers.prodTreeMod_step": "∀ {M a l1 l2 a2 L s r t : Nat},   Eq (instHAdd.hAdd a l1) a2 →     Eq (instHAdd.hAdd l1 l2) L →       Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 a l1) s →         Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 a2 l2) r →           Eq (instHMod.hMod (instHMul.hMul s r) M) t → Eq (WolstenholmeConversePrimePowers.prodTreeMod M 64 a L) t",
+      "WolstenholmeConversePrimePowers.w_eq_div": "∀ {n : Nat},   instLENat.le 1 n →     Eq (WolstenholmeConversePrimePowers.w n)       (instHDiv.hDiv (instHSub.hSub (instHMul.hMul 2 n) 1).factorial         (instHMul.hMul (instHSub.hSub n 1).factorial n.factorial))",
+      "WolstenholmeConversePrimePowers.w_four": "Eq (WolstenholmeConversePrimePowers.w 4) 35",
+      "WolstenholmeConversePrimePowers.w_five": "Eq (WolstenholmeConversePrimePowers.w 5) 126",
+      "WolstenholmeConversePrimePowers.w_six": "Eq (WolstenholmeConversePrimePowers.w 6) 462",
+      "WolstenholmeConversePrimePowers.w_seven": "Eq (WolstenholmeConversePrimePowers.w 7) 1716",
+      "WolstenholmeConversePrimePowers.w_eight": "Eq (WolstenholmeConversePrimePowers.w 8) 6435",
+      "WolstenholmeConversePrimePowers.w_nine": "Eq (WolstenholmeConversePrimePowers.w 9) 24310",
+      "WolstenholmeConversePrimePowers.w_ten": "Eq (WolstenholmeConversePrimePowers.w 10) 92378",
+      "WolstenholmeConversePrimePowers.w_eleven": "Eq (WolstenholmeConversePrimePowers.w 11) 352716",
+      "WolstenholmeConversePrimePowers.w_twelve": "Eq (WolstenholmeConversePrimePowers.w 12) 1352078",
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": "Not ((instHPow.hPow 3 6).ModEq (WolstenholmeConversePrimePowers.w 9) (WolstenholmeConversePrimePowers.w 3))",
+      "WolstenholmeConversePrimePowers.w_nine_modEq_w_three": "(instHPow.hPow 3 5).ModEq (WolstenholmeConversePrimePowers.w 9) (WolstenholmeConversePrimePowers.w 3)",
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": "Not ((instHPow.hPow 2 6).ModEq (WolstenholmeConversePrimePowers.w 4) (WolstenholmeConversePrimePowers.w 2))",
+      "WolstenholmeConversePrimePowers.noSq_of_check": "∀ {N B lo : Nat},   instLTNat.lt 0 N →     instLTNat.lt N (instHMul.hMul B B) →       (∀ (d : Nat), instLTNat.lt d B → instLTNat.lt lo d → Not (Nat.instDvd.dvd (instHPow.hPow d 2) N)) →         ∀ (d : Nat), instLTNat.lt lo d → Not (Nat.instDvd.dvd (instHPow.hPow d 2) N)",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_check": "∀ {m N B : Nat},   Eq (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) N →     instLTNat.lt 0 N →       instLTNat.lt N (instHMul.hMul B B) →         (∀ (d : Nat),             instLTNat.lt d B → instLTNat.lt (instHMul.hMul 2 m) d → Not (Nat.instDvd.dvd (instHPow.hPow d 2) N)) →           WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": "∀ {m : Nat}, instLENat.le 2 m → instLENat.le m 12 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "WolstenholmeConversePrimePowers.w_37_mod_9": "Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w 37) 9) 7",
+      "WolstenholmeConversePrimePowers.w_73_mod_9": "Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w 73) 9) 0",
+      "WolstenholmeConversePrimePowers.w_53_mod_11": "Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w 53) 11) 0",
+      "WolstenholmeConversePrimePowers.not_passesC_one_odd_le_eleven": "∀ {m p : Nat},   Or (Eq m 3) (Or (Eq m 5) (Or (Eq m 7) (Or (Eq m 9) (Eq m 11)))) →     Nat.Prime p → instLTNat.lt m p → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m p) 1)",
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": "∀ {m p k : Nat},   instLENat.le 2 m →     instLENat.le m 12 →       Nat.Prime p →         instLTNat.lt m p →           instLENat.le 1 k →             And (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1))               (And (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 2))                 (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 3)))",
+      "WolstenholmeConversePrimePowers.w_29_mod_937": "Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w 29) 937) 1",
+      "WolstenholmeConversePrimePowers.w_29_mod_937_sq": "Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w 29) (instHPow.hPow 937 2)) 175220",
+      "WolstenholmeConversePrimePowers.w_937_mod_29": "Nat.ModEq 29 (WolstenholmeConversePrimePowers.w 937) 1",
+      "WolstenholmeConversePrimePowers.passesC_27173": "WolstenholmeConversePrimePowers.PassesC 27173 1",
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": "Not (WolstenholmeConversePrimePowers.PassesC 27173 2)",
+      "WolstenholmeConversePrimePowers.not_prime_27173": "Not (Nat.Prime 27173)",
+      "WolstenholmeConversePrimePowers.passesC_one_of_passesC": "∀ {n r : Nat},   instLENat.le 1 r → WolstenholmeConversePrimePowers.PassesC n r → WolstenholmeConversePrimePowers.PassesC n 1",
+      "WolstenholmeConversePrimePowers.mod_eq_one_of_passesC_one": "∀ {n : Nat},   instLENat.le 2 n →     WolstenholmeConversePrimePowers.PassesC n 1 → Eq (instHMod.hMod (WolstenholmeConversePrimePowers.w n) n) 1",
+      "WolstenholmeConversePrimePowers.t2pp_all_lo": "Eq   ((List.range 71).all fun m =>     (List.range m).all fun p =>       (WolstenholmeConversePrimePowers.t2ppGuard m p).not.or (WolstenholmeConversePrimePowers.t2ppOK m p))   Bool.true",
+      "WolstenholmeConversePrimePowers.t2pp_all_mid": "Eq   ((List.range' 71 35).all fun m =>     (List.range m).all fun p =>       (WolstenholmeConversePrimePowers.t2ppGuard m p).not.or (WolstenholmeConversePrimePowers.t2ppOK m p))   Bool.true",
+      "WolstenholmeConversePrimePowers.t2pp_all_hi": "Eq   ((List.range' 106 35).all fun m =>     (List.range m).all fun p =>       (WolstenholmeConversePrimePowers.t2ppGuard m p).not.or (WolstenholmeConversePrimePowers.t2ppOK m p))   Bool.true",
+      "WolstenholmeConversePrimePowers.t2ppOK_of_table": "∀ {m p : Nat},   instLENat.le m 140 →     instLTNat.lt p m →       Nat.Prime p →         instLENat.le 5 p → Not (Nat.instDvd.dvd p m) → Eq (WolstenholmeConversePrimePowers.t2ppOK m p) Bool.true",
+      "WolstenholmeConversePrimePowers.t2pp_table": "∀ {m p : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       instLTNat.lt p m →         Nat.Prime p →           instLENat.le 5 p →             Not (Nat.instDvd.dvd p m) →               And (Not (Nat.instDvd.dvd (instHPow.hPow p 3) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1)))                 (And                   (Nat.instDvd.dvd p (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) →                     Ne (instHMod.hMod (WolstenholmeConversePrimePowers.w (instHMul.hMul m p)) (instHMul.hMul m p)) 1)                   (Nat.instDvd.dvd (instHPow.hPow p 2) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) →                     Ne                       (instHMod.hMod (WolstenholmeConversePrimePowers.w (instHMul.hMul m (instHPow.hPow p 2)))                         (instHMul.hMul m (instHPow.hPow p 2)))                       1))",
+      "WolstenholmeConversePrimePowers.familyT2pp": "∀ {m p k : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       Nat.Prime p →         instLENat.le 5 p →           instLTNat.lt p m →             Not (Nat.instDvd.dvd p m) →               instLENat.le 1 k → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1)",
+      "WolstenholmeConversePrimePowers.t2ppp_all": "Eq   ((List.range 141).all fun m =>     (WolstenholmeConversePrimePowers.t2pppGuard m).not.or (WolstenholmeConversePrimePowers.t2pppOK m))   Bool.true",
+      "WolstenholmeConversePrimePowers.t2ppp_table": "∀ (m : Nat),   instLTNat.lt m 141 →     instLENat.le 5 m →       Eq (instHMod.hMod m 2) 1 →         Ne (instHMod.hMod m 3) 0 →           And (Ne (instHMod.hMod (WolstenholmeConversePrimePowers.wFast (instHMul.hMul 3 m)) 81) 1)             (And (Ne (instHMod.hMod (WolstenholmeConversePrimePowers.wFast (instHMul.hMul m 3)) (instHMul.hMul m 3)) 1)               (And                 (Ne (instHMod.hMod (WolstenholmeConversePrimePowers.wFast (instHMul.hMul m 9)) (instHMul.hMul m 9)) 1)                 (Ne (instHMod.hMod (WolstenholmeConversePrimePowers.wFast (instHMul.hMul m 27)) (instHMul.hMul m 27))                   1)))",
+      "WolstenholmeConversePrimePowers.familyT2ppp": "∀ {m k : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       Not (Nat.instDvd.dvd 3 m) →         instLENat.le 1 k → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow 3 k)) 1)",
+      "WolstenholmeConversePrimePowers.familyTwo": "∀ {m k : Nat},   instLENat.le 3 m →     Odd m → instLENat.le 1 k → Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow 2 k)) 1)",
+      "WolstenholmeConversePrimePowers.prod_range_one_add_eq_factorial": "∀ (n : Nat), Eq ((Finset.range n).prod fun i => instHAdd.hAdd 1 i) n.factorial",
+      "WolstenholmeConversePrimePowers.coprime_prod_prime_pow": "∀ {p : Nat},   Nat.Prime p →     ∀ (e : Nat), ((Finset.range (instHSub.hSub p 1)).prod fun i => instHAdd.hAdd 1 i).Coprime (instHPow.hPow p e)",
+      "WolstenholmeConversePrimePowers.prime_16843": "Nat.Prime 16843",
+      "WolstenholmeConversePrimePowers.res1_16843": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 16843 5) 64 1 (instHSub.hSub 16843 1))   522521531550420813011",
+      "WolstenholmeConversePrimePowers.res2_16843": "Eq   (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 16843 5) 64 (instHAdd.hAdd 16843 1)     (instHSub.hSub 16843 1))   255092756000738918088",
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": "(instHPow.hPow 16843 4).ModEq (WolstenholmeConversePrimePowers.w 16843) 1",
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": "Not ((instHPow.hPow 16843 5).ModEq (WolstenholmeConversePrimePowers.w 16843) 1)",
+      "WolstenholmeConversePrimePowers.prime_2124679": "Nat.Prime 2124679",
+      "WolstenholmeConversePrimePowers.pclA_c0": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 68538) 32783913109242646251928466705547",
+      "WolstenholmeConversePrimePowers.pclA_c1": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 68539 68538)   24396285037208433225998346468868",
+      "WolstenholmeConversePrimePowers.pclA_c2": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 137077 68538)   22051694029519940302657330980453",
+      "WolstenholmeConversePrimePowers.pclA_c3": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 205615 68538)   26224633383557271110256537498107",
+      "WolstenholmeConversePrimePowers.pclA_c4": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 274153 68538)   5470654850831823149732337193918",
+      "WolstenholmeConversePrimePowers.pclA_c5": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 342691 68538)   29911107671060156199881094136845",
+      "WolstenholmeConversePrimePowers.pclA_c6": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 411229 68538)   18373312448918281660739630893329",
+      "WolstenholmeConversePrimePowers.pclA_c7": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 479767 68538)   8399454237066589616242205838172",
+      "WolstenholmeConversePrimePowers.pclA_c8": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 548305 68538)   363848609721371279558754760561",
+      "WolstenholmeConversePrimePowers.pclA_c9": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 616843 68538)   17477601596836408783046375642811",
+      "WolstenholmeConversePrimePowers.pclA_c10": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 685381 68538)   30301089855307166481921183377179",
+      "WolstenholmeConversePrimePowers.pclA_c11": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 753919 68538)   11903914061779155084078148560025",
+      "WolstenholmeConversePrimePowers.pclA_c12": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 822457 68538)   9824365335438192463883351649878",
+      "WolstenholmeConversePrimePowers.pclA_c13": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 890995 68538)   4865627389781781009103629192846",
+      "WolstenholmeConversePrimePowers.pclA_c14": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 959533 68538)   24888594126519525809505842337700",
+      "WolstenholmeConversePrimePowers.pclA_c15": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1028071 68538)   1224746722627397636093160208015",
+      "WolstenholmeConversePrimePowers.pclA_c16": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1096609 68538)   8646328004785590959924452530055",
+      "WolstenholmeConversePrimePowers.pclA_c17": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1165147 68538)   2990596440759933487971275138881",
+      "WolstenholmeConversePrimePowers.pclA_c18": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1233685 68538)   3283710540629926848000779461692",
+      "WolstenholmeConversePrimePowers.pclA_c19": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1302223 68538)   10905940664304467549204528860495",
+      "WolstenholmeConversePrimePowers.pclA_c20": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1370761 68538)   42075056377894401399720493252386",
+      "WolstenholmeConversePrimePowers.pclA_c21": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1439299 68538)   31098427467380622974665699412562",
+      "WolstenholmeConversePrimePowers.pclA_c22": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1507837 68538)   7962113147098306408144445151251",
+      "WolstenholmeConversePrimePowers.pclA_c23": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1576375 68538)   17123753128816270090550864999389",
+      "WolstenholmeConversePrimePowers.pclA_c24": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1644913 68538)   39767677480967892258607209311769",
+      "WolstenholmeConversePrimePowers.pclA_c25": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1713451 68538)   3626058662268632126230059207748",
+      "WolstenholmeConversePrimePowers.pclA_c26": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1781989 68538)   8301751844494016801194114334478",
+      "WolstenholmeConversePrimePowers.pclA_c27": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1850527 68538)   34848552562574088997793876733907",
+      "WolstenholmeConversePrimePowers.pclA_c28": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1919065 68538)   9021825877930840569033799622300",
+      "WolstenholmeConversePrimePowers.pclA_c29": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1987603 68538)   35313747923642470027134282437190",
+      "WolstenholmeConversePrimePowers.pclA_c30": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2056141 68538)   18227277287033365771430518172902",
+      "WolstenholmeConversePrimePowers.pclA_s2": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 137076) 28160428243280038506055268665155",
+      "WolstenholmeConversePrimePowers.pclA_s3": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 205614) 35976175464382310186948041175515",
+      "WolstenholmeConversePrimePowers.pclA_s4": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 274152) 26140032322363752081585955566175",
+      "WolstenholmeConversePrimePowers.pclA_s5": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 342690) 18009849223228722997702810576983",
+      "WolstenholmeConversePrimePowers.pclA_s6": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 411228) 1084721323455383554399795827657",
+      "WolstenholmeConversePrimePowers.pclA_s7": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 479766) 18167756511209298203592545929146",
+      "WolstenholmeConversePrimePowers.pclA_s8": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 548304) 11569735774640247150645929986018",
+      "WolstenholmeConversePrimePowers.pclA_s9": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 616842) 39606133807973522537132161600917",
+      "WolstenholmeConversePrimePowers.pclA_s10": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 685380) 36752268197134594575098196980750",
+      "WolstenholmeConversePrimePowers.pclA_s11": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 753918) 2289587488408513781135027864340",
+      "WolstenholmeConversePrimePowers.pclA_s12": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 822456) 21714376763327200244471070827717",
+      "WolstenholmeConversePrimePowers.pclA_s13": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 890994) 3217215225896175650910737778946",
+      "WolstenholmeConversePrimePowers.pclA_s14": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 959532) 41600400745853648000145979346966",
+      "WolstenholmeConversePrimePowers.pclA_s15": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1028070) 30883855642644814298611880535189",
+      "WolstenholmeConversePrimePowers.pclA_s16": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1096608) 35519403502996290014891305878027",
+      "WolstenholmeConversePrimePowers.pclA_s17": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1165146) 41138322926717795226571138928411",
+      "WolstenholmeConversePrimePowers.pclA_s18": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1233684) 8240920148264978012351051224422",
+      "WolstenholmeConversePrimePowers.pclA_s19": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1302222) 39293935218052132942539717610118",
+      "WolstenholmeConversePrimePowers.pclA_s20": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1370760) 14322046609754600052895682341980",
+      "WolstenholmeConversePrimePowers.pclA_s21": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1439298) 29091141415169019537213893882207",
+      "WolstenholmeConversePrimePowers.pclA_s22": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1507836) 13503892447085760616465479667522",
+      "WolstenholmeConversePrimePowers.pclA_s23": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1576374) 12097388993727660274925686797162",
+      "WolstenholmeConversePrimePowers.pclA_s24": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1644912) 13746871845889903947265057226967",
+      "WolstenholmeConversePrimePowers.pclA_s25": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1713450) 26121897881046851668616837675832",
+      "WolstenholmeConversePrimePowers.pclA_s26": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1781988) 13492527196499832330884493407726",
+      "WolstenholmeConversePrimePowers.pclA_s27": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1850526) 26475990555239515713992738804933",
+      "WolstenholmeConversePrimePowers.pclA_s28": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1919064) 14675293176409858138806042158289",
+      "WolstenholmeConversePrimePowers.pclA_s29": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 1987602) 27276738345175676041243815629454",
+      "WolstenholmeConversePrimePowers.pclA_s30": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 2056140) 18139972491934137841103516336063",
+      "WolstenholmeConversePrimePowers.pclB_c0": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 68538)   4734595925348742718829722333223",
+      "WolstenholmeConversePrimePowers.pclB_c1": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2193218 68538)   7956901783518288315238316783454",
+      "WolstenholmeConversePrimePowers.pclB_c2": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2261756 68538)   13531295828585963873221603163866",
+      "WolstenholmeConversePrimePowers.pclB_c3": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2330294 68538)   32567687577865659796577080858985",
+      "WolstenholmeConversePrimePowers.pclB_c4": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2398832 68538)   443104410165114790113418851020",
+      "WolstenholmeConversePrimePowers.pclB_c5": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2467370 68538)   36829204094861332900265752337748",
+      "WolstenholmeConversePrimePowers.pclB_c6": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2535908 68538)   30798104493146967765051601204715",
+      "WolstenholmeConversePrimePowers.pclB_c7": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2604446 68538)   12652959255224107923236464123841",
+      "WolstenholmeConversePrimePowers.pclB_c8": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2672984 68538)   27345530969054530653516805246532",
+      "WolstenholmeConversePrimePowers.pclB_c9": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2741522 68538)   29863676871078980036292180290434",
+      "WolstenholmeConversePrimePowers.pclB_c10": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2810060 68538)   23753214652722296092196588317882",
+      "WolstenholmeConversePrimePowers.pclB_c11": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2878598 68538)   33944017418947346780287180714277",
+      "WolstenholmeConversePrimePowers.pclB_c12": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2947136 68538)   24549621963162083830694285376697",
+      "WolstenholmeConversePrimePowers.pclB_c13": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3015674 68538)   10240606588247594757889511509129",
+      "WolstenholmeConversePrimePowers.pclB_c14": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3084212 68538)   29088426011613776531182863865311",
+      "WolstenholmeConversePrimePowers.pclB_c15": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3152750 68538)   7144452588647475709763701335658",
+      "WolstenholmeConversePrimePowers.pclB_c16": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3221288 68538)   27973451709698711479503045386861",
+      "WolstenholmeConversePrimePowers.pclB_c17": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3289826 68538)   4960300119117485768672962683673",
+      "WolstenholmeConversePrimePowers.pclB_c18": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3358364 68538)   2189628685560461353627076825278",
+      "WolstenholmeConversePrimePowers.pclB_c19": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3426902 68538)   31036106402921359065895183778480",
+      "WolstenholmeConversePrimePowers.pclB_c20": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3495440 68538)   33720711381760326884786968095210",
+      "WolstenholmeConversePrimePowers.pclB_c21": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3563978 68538)   31744707498475067497419954065238",
+      "WolstenholmeConversePrimePowers.pclB_c22": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3632516 68538)   26224608143048285827579137199353",
+      "WolstenholmeConversePrimePowers.pclB_c23": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3701054 68538)   23725510613522072762863691819120",
+      "WolstenholmeConversePrimePowers.pclB_c24": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3769592 68538)   25553774820484424420192549307114",
+      "WolstenholmeConversePrimePowers.pclB_c25": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3838130 68538)   28709960776927703315884047106975",
+      "WolstenholmeConversePrimePowers.pclB_c26": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3906668 68538)   17968732497560386928076015053714",
+      "WolstenholmeConversePrimePowers.pclB_c27": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 3975206 68538)   42071158990551768800779422974697",
+      "WolstenholmeConversePrimePowers.pclB_c28": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 4043744 68538)   38391005018700333496719170299477",
+      "WolstenholmeConversePrimePowers.pclB_c29": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 4112282 68538)   15653254347120378501456626003688",
+      "WolstenholmeConversePrimePowers.pclB_c30": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 4180820 68538)   6992382254717759286235106936301",
+      "WolstenholmeConversePrimePowers.pclB_s2": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 137076)   29447825132316299872583855315769",
+      "WolstenholmeConversePrimePowers.pclB_s3": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 205614)   20693400111994945361905147978005",
+      "WolstenholmeConversePrimePowers.pclB_s4": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 274152)   30015738375249778370113892172693",
+      "WolstenholmeConversePrimePowers.pclB_s5": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 342690)   36588493180070835636582770929456",
+      "WolstenholmeConversePrimePowers.pclB_s6": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 411228)   18320714457068955243472085070598",
+      "WolstenholmeConversePrimePowers.pclB_s7": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 479766)   14627748236585073530330491888396",
+      "WolstenholmeConversePrimePowers.pclB_s8": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 548304)   1832963426987303585213168555895",
+      "WolstenholmeConversePrimePowers.pclB_s9": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 616842)   36336205119740928616084134488083",
+      "WolstenholmeConversePrimePowers.pclB_s10": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 685380)   10024724627037124122340643231815",
+      "WolstenholmeConversePrimePowers.pclB_s11": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 753918)   36330737717341645524829440401501",
+      "WolstenholmeConversePrimePowers.pclB_s12": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 822456)   14936368110492697597394422545349",
+      "WolstenholmeConversePrimePowers.pclB_s13": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 890994)   11438470738968771690310518595234",
+      "WolstenholmeConversePrimePowers.pclB_s14": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 959532)   29550342635270983054033606784754",
+      "WolstenholmeConversePrimePowers.pclB_s15": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1028070)   42398451080856625112591098463623",
+      "WolstenholmeConversePrimePowers.pclB_s16": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1096608)   7028100401869177909679248637734",
+      "WolstenholmeConversePrimePowers.pclB_s17": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1165146)   31971116397514285973982405107735",
+      "WolstenholmeConversePrimePowers.pclB_s18": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1233684)   27796689953582197621267352478799",
+      "WolstenholmeConversePrimePowers.pclB_s19": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1302222)   42403153937940891696301669717145",
+      "WolstenholmeConversePrimePowers.pclB_s20": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1370760)   7496787354979731983468192734199",
+      "WolstenholmeConversePrimePowers.pclB_s21": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1439298)   42970355267431086999864892974416",
+      "WolstenholmeConversePrimePowers.pclB_s22": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1507836)   38690256299907693057878380772407",
+      "WolstenholmeConversePrimePowers.pclB_s23": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1576374)   11941766509578239924755873295420",
+      "WolstenholmeConversePrimePowers.pclB_s24": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1644912)   29977217307658479573125598036924",
+      "WolstenholmeConversePrimePowers.pclB_s25": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1713450)   1839400110772062165526227691630",
+      "WolstenholmeConversePrimePowers.pclB_s26": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1781988)   1136350038768825846334820990911",
+      "WolstenholmeConversePrimePowers.pclB_s27": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1850526)   34134858274629778648336845835449",
+      "WolstenholmeConversePrimePowers.pclB_s28": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1919064)   2158563809823210313322759060124",
+      "WolstenholmeConversePrimePowers.pclB_s29": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 1987602)   21656557091836016959620168284129",
+      "WolstenholmeConversePrimePowers.pclB_s30": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 2124680 2056140)   23434436916791205962385373644865",
+      "WolstenholmeConversePrimePowers.res1_2124679": "Eq (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 1 (instHSub.hSub 2124679 1))   24620674631675752683628330993976",
+      "WolstenholmeConversePrimePowers.res2_2124679": "Eq   (WolstenholmeConversePrimePowers.prodTreeMod (instHPow.hPow 2124679 5) 64 (instHAdd.hAdd 2124679 1)     (instHSub.hSub 2124679 1))   34816165614395017212486850536681",
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": "(instHPow.hPow 2124679 4).ModEq (WolstenholmeConversePrimePowers.w 2124679) 1",
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": "Not ((instHPow.hPow 2124679 5).ModEq (WolstenholmeConversePrimePowers.w 2124679) 1)",
+      "WolstenholmeConversePrimePowers.tdAux_sound": "∀ {n : Nat} (fuel d : Nat),   Eq (WolstenholmeConversePrimePowers.tdAux n fuel d) Bool.true →     ∀ (e : Nat), instLENat.le d e → instLENat.le (instHMul.hMul e e) n → Not (Nat.instDvd.dvd e n)",
+      "WolstenholmeConversePrimePowers.tdPrime_sound": "∀ {n : Nat}, Eq (WolstenholmeConversePrimePowers.tdPrime n) Bool.true → Nat.Prime n",
+      "WolstenholmeConversePrimePowers.powModAux_eq": "∀ (m fuel b e acc : Nat),   Eq (WolstenholmeConversePrimePowers.powModAux m fuel b e acc)     (instHMod.hMod (instHMul.hMul acc (instHPow.hPow b e)) m)",
+      "WolstenholmeConversePrimePowers.powMod_eq": "∀ (b e m : Nat), Eq (WolstenholmeConversePrimePowers.powMod b e m) (instHMod.hMod (instHPow.hPow b e) m)",
+      "WolstenholmeConversePrimePowers.pocklington": "∀ {N F a : Nat},   instLENat.le 2 N →     Nat.instDvd.dvd F (instHSub.hSub N 1) →       instLTNat.lt N (instHPow.hPow (instHAdd.hAdd F 1) 2) →         Eq (instHMod.hMod (instHPow.hPow a (instHSub.hSub N 1)) N) 1 →           (∀ (q : Nat),               Nat.Prime q →                 Nat.instDvd.dvd q F →                   Eq                     ((instHSub.hSub                           (instHAdd.hAdd (instHMod.hMod (instHPow.hPow a (instHDiv.hDiv (instHSub.hSub N 1) q)) N) N)                           1).gcd                       N)                     1) →             Nat.Prime N",
+      "WolstenholmeConversePrimePowers.mem_of_prime_dvd_fprod": "∀ {p : Nat},   Nat.Prime p →     ∀ {fs : List (Prod Nat Nat)},       (∀ (x : Prod Nat Nat), List.instMembership.mem fs x → Nat.Prime x.fst) →         Nat.instDvd.dvd p (WolstenholmeConversePrimePowers.fprod fs) →           Exists fun x => And (List.instMembership.mem fs x) (Eq x.fst p)",
+      "WolstenholmeConversePrimePowers.pockOK_sound": "∀ {N a : Nat} {fs : List (Prod Nat Nat)},   Eq (WolstenholmeConversePrimePowers.pockOK N a fs) Bool.true →     (∀ (x : Prod Nat Nat), List.instMembership.mem fs x → Nat.Prime x.fst) → Nat.Prime N",
+      "WolstenholmeConversePrimePowers.certs_sound": "∀ {L : List (Prod Nat (Prod Nat (List (Prod Nat Nat))))},   Eq (L.all (WolstenholmeConversePrimePowers.certOK (List.map Prod.fst L))) Bool.true →     ∀ (c : Prod Nat (Prod Nat (List (Prod Nat Nat)))), List.instMembership.mem L c → Nat.Prime c.fst",
+      "WolstenholmeConversePrimePowers.smallChoose_eq": "∀ (a b : Nat), Eq (WolstenholmeConversePrimePowers.smallChoose a b) (a.choose b)",
+      "WolstenholmeConversePrimePowers.lucasAux_eq": "∀ {r : Nat},   Nat.Prime r →     ∀ (fuel n k : Nat), Eq (WolstenholmeConversePrimePowers.lucasAux r fuel n k) (instHMod.hMod (n.choose k) r)",
+      "WolstenholmeConversePrimePowers.lucasMod_eq": "∀ {r : Nat},   Nat.Prime r → ∀ (n k : Nat), Eq (WolstenholmeConversePrimePowers.lucasMod r n k) (instHMod.hMod (n.choose k) r)",
+      "WolstenholmeConversePrimePowers.pockCerts0_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts0.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts1_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts1.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts2_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts2.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts3_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts3.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts4_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts4.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts5_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts5.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts6_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts6.all     (WolstenholmeConversePrimePowers.certOK WolstenholmeConversePrimePowers.pockPrimes))   Bool.true",
+      "WolstenholmeConversePrimePowers.pockCerts_ok": "Eq   (WolstenholmeConversePrimePowers.pockCerts.all     (WolstenholmeConversePrimePowers.certOK (List.map Prod.fst WolstenholmeConversePrimePowers.pockCerts)))   Bool.true",
+      "WolstenholmeConversePrimePowers.isCertPrime_sound": "∀ {q : Nat}, Eq (WolstenholmeConversePrimePowers.isCertPrime q) Bool.true → Nat.Prime q",
+      "WolstenholmeConversePrimePowers.t2Table_ok": "Eq (WolstenholmeConversePrimePowers.t2Table.all fun r => WolstenholmeConversePrimePowers.rowOK r.fst r.snd) Bool.true",
+      "WolstenholmeConversePrimePowers.row_of_le": "∀ {m : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       Exists fun fs =>         And (Eq (WolstenholmeConversePrimePowers.fprod fs) (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1))           (And (∀ (x : Prod Nat Nat), List.instMembership.mem fs x → Nat.Prime x.fst)             (∀ (x : Prod Nat Nat),               List.instMembership.mem fs x →                 instLTNat.lt (instHMul.hMul 2 m) x.fst →                   And                     (Ne                       (instHMod.hMod (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1)                         (instHMul.hMul x.fst x.fst))                       0)                     (Eq (WolstenholmeConversePrimePowers.candOK m x.fst) Bool.true)))",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": "∀ {m : Nat}, instLENat.le 2 m → instLENat.le m 140 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "WolstenholmeConversePrimePowers.step5_le_140": "∀ {m p : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       Nat.Prime p →         instLTNat.lt (instHMul.hMul 2 m) p →           Nat.instDvd.dvd p (instHSub.hSub (WolstenholmeConversePrimePowers.w m) 1) →             m.ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul m p)) 1 → And (Eq m 29) (Eq p 937)",
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": "Not   ((instHPow.hPow 5 (instHMul.hMul 3 2)).ModEq (WolstenholmeConversePrimePowers.w (instHMul.hMul 2 (instHPow.hPow 5 2)))     (WolstenholmeConversePrimePowers.w 2))",
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": "∀ {p k r : Nat},   Nat.Prime p →     instLENat.le 5 p →       instLENat.le 3 k →         instLENat.le 2 r →           Not ((instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w p) 1) →             Not (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) r)",
+      "WolstenholmeConversePrimePowers.passesC_mono": "∀ {n r s : Nat},   instLENat.le r s → WolstenholmeConversePrimePowers.PassesC n s → WolstenholmeConversePrimePowers.PassesC n r",
+      "WolstenholmeConversePrimePowers.not_modEq_six_of_special": "∀ {p : Nat}, Or (Eq p 16843) (Eq p 2124679) → Not ((instHPow.hPow p 6).ModEq (WolstenholmeConversePrimePowers.w p) 1)",
+      "WolstenholmeConversePrimePowers.corollary2": "∀ {B : Nat},   WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp (List.cons 16843 (List.cons 2124679 List.nil)) B →     ∀ {p k : Nat},       Nat.Prime p →         instLTNat.lt p B →           instLENat.le 2 k →             And (Not (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) 3))               (Iff (WolstenholmeConversePrimePowers.PassesC (instHPow.hPow p k) 2)                 (And (Eq k 2) (Or (Eq p 16843) (Eq p 2124679))))",
+      "WolstenholmeConversePrimePowers.familyT2": "∀ {m p k : Nat},   instLENat.le 2 m →     instLENat.le m 140 →       Nat.Prime p →         instLTNat.lt m p →           instLENat.le 1 k →             And               (Iff (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 1)                 (Eq (instHMul.hMul m (instHPow.hPow p k)) 27173))               (And (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 2))                 (Not (WolstenholmeConversePrimePowers.PassesC (instHMul.hMul m (instHPow.hPow p k)) 3)))",
+      "WolstenholmeConversePrimePowers.cofactor_le_140": "∀ {n p : Nat},   Nat.Prime p →     Nat.instDvd.dvd p n →       instLENat.le 2 (instHDiv.hDiv n (instHPow.hPow p (Finsupp.instFunLike.coe n.factorization p))) →         instLENat.le (instHDiv.hDiv n (instHPow.hPow p (Finsupp.instFunLike.coe n.factorization p))) 140 →           And (Iff (WolstenholmeConversePrimePowers.PassesC n 1) (Eq n 27173))             (And (Not (WolstenholmeConversePrimePowers.PassesC n 2))               (Not (WolstenholmeConversePrimePowers.PassesC n 3)))",
+      "WolstenholmeConversePrimePowers.rad_dvd_self": "∀ (n : Nat), Nat.instDvd.dvd (WolstenholmeConversePrimePowers.rad n) n",
+      "WolstenholmeConversePrimePowers.odd_of_passesC_one_composite": "∀ {n : Nat}, instLENat.le 2 n → Not (Nat.Prime n) → WolstenholmeConversePrimePowers.PassesC n 1 → Odd n",
+      "WolstenholmeConversePrimePowers.digits_two_mul_lt_of_not_dvd_choose": "∀ {p : Nat},   Nat.Prime p →     ∀ (n : Nat),       Not (Nat.instDvd.dvd p ((instHMul.hMul 2 n).choose n)) →         ∀ (d : Nat), List.instMembership.mem (p.digits n) d → instLTNat.lt (instHMul.hMul 2 d) p",
+      "WolstenholmeConversePrimePowers.choose_two_mul_modEq_digits": "∀ {p : Nat},   Nat.Prime p →     ∀ (n : Nat),       (∀ (d : Nat), List.instMembership.mem (p.digits n) d → instLTNat.lt (instHMul.hMul 2 d) p) →         p.ModEq ((instHMul.hMul 2 n).choose n) (List.map (fun d => (instHMul.hMul 2 d).choose d) (p.digits n)).prod",
+      "WolstenholmeConversePrimePowers.w_modEq_one_iff_digits": "∀ {p n : Nat},   Nat.Prime p →     Ne p 2 →       instLENat.le 1 n →         Iff (p.ModEq (WolstenholmeConversePrimePowers.w n) 1)           (And (∀ (d : Nat), List.instMembership.mem (p.digits n) d → instLTNat.lt (instHMul.hMul 2 d) p)             (p.ModEq (List.map (fun d => (instHMul.hMul 2 d).choose d) (p.digits n)).prod 2))",
+      "WolstenholmeConversePrimePowers.w_modEq_one_rad_iff": "∀ {n : Nat},   instLENat.le 1 n →     Iff ((WolstenholmeConversePrimePowers.rad n).ModEq (WolstenholmeConversePrimePowers.w n) 1)       (∀ (p : Nat), Nat.Prime p → Nat.instDvd.dvd p n → p.ModEq (WolstenholmeConversePrimePowers.w n) 1)",
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": "∀ {n : Nat},   instLENat.le 2 n →     Not (Nat.Prime n) →       WolstenholmeConversePrimePowers.PassesC n 1 →         And (Odd n)           (And ((WolstenholmeConversePrimePowers.rad n).ModEq (WolstenholmeConversePrimePowers.w n) 1)             (And               (∀ (p : Nat),                 Nat.Prime p →                   Nat.instDvd.dvd p n →                     And (∀ (d : Nat), List.instMembership.mem (p.digits n) d → instLTNat.lt (instHMul.hMul 2 d) p)                       (p.ModEq (List.map (fun d => (instHMul.hMul 2 d).choose d) (p.digits n)).prod 2))               (And                 (Exists fun p =>                   Exists fun m =>                     And (Nat.Prime p)                       (And (instLENat.le 3 p)                         (And (Odd m)                           (And (instLENat.le 3 m)                             (And (Eq n (instHMul.hMul p m))                               (And (∀ (r : Nat), Nat.Prime r → Nat.instDvd.dvd r m → instLENat.le r p)                                 (Or                                   (And (instLTNat.lt (instHMul.hMul 2 m) p)                                     (p.ModEq (WolstenholmeConversePrimePowers.w m) 1))                                   (instLENat.le (instHPow.hPow p 2) n))))))))                 (Exists fun q =>                   Exists fun m' =>                     And (Nat.Prime q)                       (And (instLENat.le 3 q)                         (And (Odd m')                           (And (instLENat.le 3 m')                             (And (Eq n (instHMul.hMul q m'))                               (And (instLENat.le (instHPow.hPow q 2) n)                                 (And (∀ (r : Nat), Nat.Prime r → Nat.instDvd.dvd r m' → instLENat.le q r)                                   (Or (instLENat.le (instHPow.hPow q 3) n) (Nat.Prime m'))))))))))))"
+    },
+    "trusted_definition_surface": [
+      "WolstenholmeConversePrimePowers.K (WolstenholmeConversePrimePowers.Basic)",
+      "WolstenholmeConversePrimePowers.NoLargeSqFactor (WolstenholmeConversePrimePowers.Families)",
+      "WolstenholmeConversePrimePowers.PassesC (WolstenholmeConversePrimePowers.Defs)",
+      "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp (WolstenholmeConversePrimePowers.External)",
+      "WolstenholmeConversePrimePowers.candOK (WolstenholmeConversePrimePowers.T2Cert)",
+      "WolstenholmeConversePrimePowers.certOK (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.fprod (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.invSq (WolstenholmeConversePrimePowers.Jacobsthal)",
+      "WolstenholmeConversePrimePowers.isCertPrime (WolstenholmeConversePrimePowers.T2Cert)",
+      "WolstenholmeConversePrimePowers.lucasAux (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.lucasAux._f (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.lucasAux.match_1 (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.lucasMod (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.pockCerts (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts0 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts1 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts2 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts3 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts4 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts5 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockCerts6 (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.pockOK (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.pockPrimes (WolstenholmeConversePrimePowers.T2Cert)",
+      "WolstenholmeConversePrimePowers.powMod (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.powModAux (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.powModAux._f (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.powModAux.match_1 (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.primeDivs (WolstenholmeConversePrimePowers.T2Cert)",
+      "WolstenholmeConversePrimePowers.prodTree (WolstenholmeConversePrimePowers.Kernel)",
+      "WolstenholmeConversePrimePowers.prodTree._f (WolstenholmeConversePrimePowers.Kernel)",
+      "WolstenholmeConversePrimePowers.prodTree.match_1 (WolstenholmeConversePrimePowers.Kernel)",
+      "WolstenholmeConversePrimePowers.prodTreeMod (WolstenholmeConversePrimePowers.Kernel)",
+      "WolstenholmeConversePrimePowers.prodTreeMod._f (WolstenholmeConversePrimePowers.Kernel)",
+      "WolstenholmeConversePrimePowers.rad (WolstenholmeConversePrimePowers.Prefilter)",
+      "WolstenholmeConversePrimePowers.rowOK (WolstenholmeConversePrimePowers.T2Cert)",
+      "WolstenholmeConversePrimePowers.smallChoose (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.t2Table (WolstenholmeConversePrimePowers.T2Data)",
+      "WolstenholmeConversePrimePowers.t2ppGuard (WolstenholmeConversePrimePowers.SmallPrimeFamilies)",
+      "WolstenholmeConversePrimePowers.t2ppOK (WolstenholmeConversePrimePowers.SmallPrimeFamilies)",
+      "WolstenholmeConversePrimePowers.t2pppGuard (WolstenholmeConversePrimePowers.SmallPrimeFamilies)",
+      "WolstenholmeConversePrimePowers.t2pppOK (WolstenholmeConversePrimePowers.SmallPrimeFamilies)",
+      "WolstenholmeConversePrimePowers.tdAux (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.tdAux._f (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.tdAux.match_1 (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.tdPrime (WolstenholmeConversePrimePowers.Pocklington)",
+      "WolstenholmeConversePrimePowers.w (WolstenholmeConversePrimePowers.Defs)",
+      "WolstenholmeConversePrimePowers.wFast (WolstenholmeConversePrimePowers.Kernel)"
+    ],
+    "custom_definition_count": 47,
+    "spec_comparator_checked": 50,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "WolstenholmeConversePrimePowers.lemmaA": "∀ {p a n : ℕ}, Nat.Prime p → 5 ≤ p → 1 ≤ a → p ^ a ∣ n → WolstenholmeConversePrimePowers.w n ≡ WolstenholmeConversePrimePowers.w (n / p) [MOD p ^ (3 * a)]",
+      "WolstenholmeConversePrimePowers.lemmaA_three": "∀ {a n : ℕ}, 1 ≤ a → 3 ^ a ∣ n → WolstenholmeConversePrimePowers.w n ≡ WolstenholmeConversePrimePowers.w (n / 3) [MOD 3 ^ (3 * a - 1)]",
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": "¬WolstenholmeConversePrimePowers.w 9 ≡ WolstenholmeConversePrimePowers.w 3 [MOD 3 ^ 6]",
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": "¬WolstenholmeConversePrimePowers.w 4 ≡ WolstenholmeConversePrimePowers.w 2 [MOD 2 ^ 6]",
+      "WolstenholmeConversePrimePowers.w_nine": "WolstenholmeConversePrimePowers.w 9 = 24310",
+      "WolstenholmeConversePrimePowers.wolstenholme": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 3]",
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ∀ {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (p ^ k) ≡ WolstenholmeConversePrimePowers.w p [MOD p ^ 6]",
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → (WolstenholmeConversePrimePowers.PassesC (p ^ 2) 2 ↔ WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 4])",
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → (WolstenholmeConversePrimePowers.PassesC (p ^ 2) 3 ↔ WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6])",
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": "∀ {p k r : ℕ}, Nat.Prime p → 5 ≤ p → 3 ≤ k → 2 ≤ r → ¬WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6] → ¬WolstenholmeConversePrimePowers.PassesC (p ^ k) r",
+      "WolstenholmeConversePrimePowers.passesC_pow_one": "∀ {p k : ℕ}, Nat.Prime p → 5 ≤ p → 1 ≤ k → k ≤ 3 → WolstenholmeConversePrimePowers.PassesC (p ^ k) 1",
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": "∀ {m : ℕ}, 1 ≤ m → (Even m → WolstenholmeConversePrimePowers.w (2 * m) % 4 = WolstenholmeConversePrimePowers.w m % 4) ∧ (Odd m → (WolstenholmeConversePrimePowers.w (2 * m) + WolstenholmeConversePrimePowers.w m) % 4 = 0)",
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": "∀ {n : ℕ}, 2 ≤ n → WolstenholmeConversePrimePowers.w n % 4 ≠ 1",
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": "∀ {n r : ℕ}, 2 ∣ n → 2 ≤ n → 2 ≤ r → ¬WolstenholmeConversePrimePowers.PassesC n r",
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": "∀ {o j : ℕ}, Odd o → 3 ≤ o → 1 ≤ j → ¬WolstenholmeConversePrimePowers.PassesC (2 ^ j * o) 1",
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": "∀ {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (3 ^ k) ≡ 10 [MOD 243]",
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": "∀ {k r : ℕ}, 2 ≤ k → 3 ≤ k * r → ¬WolstenholmeConversePrimePowers.PassesC (3 ^ k) r",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": "∀ (m k : ℕ), WolstenholmeConversePrimePowers.w (m * 3 ^ k) ≡ WolstenholmeConversePrimePowers.w m [MOD 9]",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": "∀ (m : ℕ) {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (m * 3 ^ k) ≡ WolstenholmeConversePrimePowers.w (3 * m) [MOD 243]",
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ∀ (m k : ℕ), WolstenholmeConversePrimePowers.w (m * p ^ k) ≡ WolstenholmeConversePrimePowers.w m [MOD p ^ 3]",
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": "¬WolstenholmeConversePrimePowers.w (2 * 5 ^ 2) ≡ WolstenholmeConversePrimePowers.w 2 [MOD 5 ^ (3 * 2)]",
+      "WolstenholmeConversePrimePowers.lemmaB": "∀ {p m r : ℕ}, Nat.Prime p → 5 ≤ p → r ≤ 3 → (WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD p ^ r] ↔ p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1)",
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": "∀ {p m r : ℕ}, Nat.Prime p → 5 ≤ p → 2 ≤ m → m < p → 1 ≤ r → p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1 → 2 * m < p ∧ p ^ r ≤ WolstenholmeConversePrimePowers.w m - 1",
+      "WolstenholmeConversePrimePowers.lemmaB_prime": "∀ {p m k : ℕ}, Nat.Prime p → 5 ≤ p → m < p → 2 ≤ k → WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 → p ^ 2 ∣ WolstenholmeConversePrimePowers.w m - 1 ∧ 2 * m < p",
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": "∀ {p m k r : ℕ}, Nat.Prime p → 5 ≤ p → WolstenholmeConversePrimePowers.PassesC (m * p ^ k) r → p ^ min (r * k) 3 ∣ WolstenholmeConversePrimePowers.w m - 1",
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": "∀ {m : ℕ}, 2 ≤ m → WolstenholmeConversePrimePowers.NoLargeSqFactor m → ∀ {p k : ℕ}, Nat.Prime p → m < p → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": "∀ {m : ℕ}, 2 ≤ m → WolstenholmeConversePrimePowers.NoLargeSqFactor m → ∀ {p k : ℕ}, Nat.Prime p → m < p → 2 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": "∀ {m : ℕ}, 2 ≤ m → m ≤ 12 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 12 → Nat.Prime p → m < p → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "WolstenholmeConversePrimePowers.familyT2pp": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → 5 ≤ p → p < m → ¬p ∣ m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1",
+      "WolstenholmeConversePrimePowers.familyT2ppp": "∀ {m k : ℕ}, 2 ≤ m → m ≤ 140 → ¬3 ∣ m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * 3 ^ k) 1",
+      "WolstenholmeConversePrimePowers.familyTwo": "∀ {m k : ℕ}, 3 ≤ m → Odd m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * 2 ^ k) 1",
+      "WolstenholmeConversePrimePowers.passesC_27173": "WolstenholmeConversePrimePowers.PassesC 27173 1",
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": "¬WolstenholmeConversePrimePowers.PassesC 27173 2",
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": "WolstenholmeConversePrimePowers.w 16843 ≡ 1 [MOD 16843 ^ 4]",
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": "¬WolstenholmeConversePrimePowers.w 16843 ≡ 1 [MOD 16843 ^ 5]",
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": "WolstenholmeConversePrimePowers.w 2124679 ≡ 1 [MOD 2124679 ^ 4]",
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": "¬WolstenholmeConversePrimePowers.w 2124679 ≡ 1 [MOD 2124679 ^ 5]",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": "∀ {m : ℕ}, 2 ≤ m → m ≤ 140 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "WolstenholmeConversePrimePowers.step5_le_140": "∀ {m p : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → 2 * m < p → p ∣ WolstenholmeConversePrimePowers.w m - 1 → WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD m] → m = 29 ∧ p = 937",
+      "WolstenholmeConversePrimePowers.familyT2": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → m < p → 1 ≤ k → (WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 ↔ m * p ^ k = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "WolstenholmeConversePrimePowers.cofactor_le_140": "∀ {n p : ℕ}, Nat.Prime p → p ∣ n → 2 ≤ n / p ^ n.factorization p → n / p ^ n.factorization p ≤ 140 → (WolstenholmeConversePrimePowers.PassesC n 1 ↔ n = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC n 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC n 3",
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": "∀ {n : ℕ}, 2 ≤ n → ¬Nat.Prime n → WolstenholmeConversePrimePowers.PassesC n 1 → Odd n ∧ WolstenholmeConversePrimePowers.w n ≡ 1 [MOD WolstenholmeConversePrimePowers.rad n] ∧ (∀ (p : ℕ), Nat.Prime p → p ∣ n → (∀ d ∈ p.digits n, 2 * d < p) ∧ (List.map (fun (d : ℕ) => (2 * d).choose d) (p.digits n)).prod ≡ 2 [MOD p]) ∧ (∃ (p : ℕ) (m : ℕ), Nat.Prime p ∧ 3 ≤ p ∧ Odd m ∧ 3 ≤ m ∧ n = p * m ∧ (∀ (r : ℕ), Nat.Prime r → r ∣ m → r ≤ p) ∧ (2 * m < p ∧ WolstenholmeConversePrimePowers.w m ≡ 1 [MOD p] ∨ p ^ 2 ≤ n)) ∧ ∃ (q : ℕ) (m' : ℕ), Nat.Prime q ∧ 3 ≤ q ∧ Odd m' ∧ 3 ≤ m' ∧ n = q * m' ∧ q ^ 2 ≤ n ∧ (∀ (r : ℕ), Nat.Prime r → r ∣ m' → q ≤ r) ∧ (q ^ 3 ≤ n ∨ Nat.Prime m')",
+      "WolstenholmeConversePrimePowers.corollary2": "∀ {B : ℕ}, WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp [16843, 2124679] B → ∀ {p k : ℕ}, Nat.Prime p → p < B → 2 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (p ^ k) 3 ∧ (WolstenholmeConversePrimePowers.PassesC (p ^ k) 2 ↔ k = 2 ∧ (p = 16843 ∨ p = 2124679))"
+    },
+    "statement_sha256": {
+      "WolstenholmeConversePrimePowers.lemmaA": "e4404e4accf59523796095c671cd89595d95b4be302108e8482c2b10e53a63a8",
+      "WolstenholmeConversePrimePowers.lemmaA_three": "840795b4203ea3e17bdfee5313c01cc50e72493ddb765eefba058e8710b0bd62",
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": "bcdbed3186c1b27f205486b819439ddda280af8d6cdaacee5d9dff9d14ddf9e6",
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": "74bec559f7ffb04a1228fcacc81d6f16c6a85a7b624790dc0f8c57e2fef5f9ae",
+      "WolstenholmeConversePrimePowers.w_nine": "9ab18a5d490d17513daae3bf0d348823c367a5ec51de96406ba62e97ccfd26d1",
+      "WolstenholmeConversePrimePowers.wolstenholme": "4167ec17179c5294266dd2945d9792563058ae848d2690faec641a1f03fc9d5c",
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": "269b259579fc6fbafca2d259d6808712a68654df947fae6ca187d869fa31f314",
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": "071e8596213b41a57fd48ef91dd26ac818e05c15a3c7650fa72add2690fa82e6",
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": "5aeede947b330bad6584a5f0d845b42f41b0c01f45d2550f1893e60b2c7f818a",
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": "b5b58b6525c1930cf05c0dc553bc5e68b21ae31e988a96f721e97aa65f4d2958",
+      "WolstenholmeConversePrimePowers.passesC_pow_one": "337e36484602eee99ffcac1896ff2545f97c0456ff1d428d55c03cdf558144c6",
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": "946870a4a8e6e400974b86eec3e8e6305cb88c75fde786af070f988f0801ee47",
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": "2c51b845281b5773e0bfffe585eb5cc692d26bf18fc0beb2e301f5e081b2755f",
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": "f51a23c74baa8a2c348aab5a5349b223c8046dc64e75332b59e1ddb01683c4d4",
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": "f051eebc0e78854a1f1ad9173f6a440ecaf40644b8c0dbe5d72568a95d886f4b",
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": "99ec4623542136fe261f7f2d33c61220317038d8c37d700b3abd9e17bb9e4323",
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": "77ca5a0d6b5920ab85d51be09351438364ea99261ffd445b6d99b28d022d983a",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": "2923679a6b755cc0b0452b38c7f3c26e83dec9bec0ee33e272fb8e6aae1b3888",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": "d1dc37e404e406e87e96d607d9c5ac261edd336f46c5c775127997433aa6e3cd",
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": "34a435311204bda82123072774606608ef4abf6179cf32805c10456df2bb77d9",
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": "b9b3b622aee75de958d077afef8fb794edc2ee919fa81f550bf636d6b25e8c01",
+      "WolstenholmeConversePrimePowers.lemmaB": "b60a29eb98f568f333386338834970311665ed31042e3857178cab89ee093d72",
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": "3f9c80edc5fee4f021769d23dc2afabdea00bfd91e330bafb73a66282d7d560a",
+      "WolstenholmeConversePrimePowers.lemmaB_prime": "bc00b83f5f7e3b7aad03010832dec0c4a2ed06e7a0d60ff16b4f8990e5a654d6",
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": "7fe6c7a78e2cd011342ff40eac7caff0c96e6788b519cab110840018717c0746",
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": "a3e9af33086e1e117ddfe7f91d9b010d3c0c241754a771007e35efec9ff45664",
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": "624b669bb32f136fa55f6a2cbd0381473a0c929e9bd2d52ed09fd0587c29c888",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": "65401eff95e4e59dd8384fd8cdebdcc504a1915dd1b27419f30fcb7f7828cbdc",
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": "da93b28f5967c4f2758e65a4deeedb4a66c145b798595aef5d2150b905cd9a70",
+      "WolstenholmeConversePrimePowers.familyT2pp": "15d7bd553a22240227a349d5923a54e70c8e35049977d8be2e80e437dda5ed3d",
+      "WolstenholmeConversePrimePowers.familyT2ppp": "78c2dea058a924144d4cb1c347d60b8bfea7b76c5e3b2d3742a91ab6563ae2fc",
+      "WolstenholmeConversePrimePowers.familyTwo": "2f2ce4f1634c61e7baf0ef0cbcabb276b3febd2dceb9e9778da493a66d6c7257",
+      "WolstenholmeConversePrimePowers.passesC_27173": "adde5d5bfa848694061b4333c2140eb003bd22f84510ca23553e2e11ff56791f",
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": "8dd19006b09e42947a3b460d06d5a6a2a18dfa17f502ec6ff62b9a52cb32ace6",
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": "206ee4fa4a21f86211ad4d24692cac8dacd42786f1feb4ab6aa8a09a7d39553d",
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": "d6dea27294a7d3c64bcac004a72f573f07eed7ba690977dfe2321a4d9b46d71a",
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": "20b8ac61f936ed26d14f405bed7f45f0b3bd706c5e173b8d500e3bb8e8119a4c",
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": "11831d01d9b52ac148ef4f983eca015465097fcb6cafdbf36a7cede4c93b66fa",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": "0b2c8ec600b7cfeae2f0c859c7d1957ef82518ae8e818cda0d66415f165efd63",
+      "WolstenholmeConversePrimePowers.step5_le_140": "747683eac9b1f259582b5bb688d816a552ef6a631135790169e963148a0a5cbd",
+      "WolstenholmeConversePrimePowers.familyT2": "26f4dba4028c710d13845c76953326a28cddd9eac3adc9d1ba56576ec60b1347",
+      "WolstenholmeConversePrimePowers.cofactor_le_140": "af22bf4b9ed3d17d833ddc82c1d1e0ee4446bf7ef67ecd0c55265c2cc5d8c191",
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": "7c6550cbd226bcbf74967b3ac035398f46b5cdf332dc5244b7767f6c9f165ca4",
+      "WolstenholmeConversePrimePowers.corollary2": "07405eaae477dfe379670ff6cdd44caac442836c523307963135973c6920e496"
+    },
+    "binders": {
+      "WolstenholmeConversePrimePowers.lemmaA": 7,
+      "WolstenholmeConversePrimePowers.lemmaA_three": 4,
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": 0,
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": 0,
+      "WolstenholmeConversePrimePowers.w_nine": 0,
+      "WolstenholmeConversePrimePowers.wolstenholme": 3,
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": 5,
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": 3,
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": 3,
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": 8,
+      "WolstenholmeConversePrimePowers.passesC_pow_one": 6,
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": 2,
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": 2,
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": 5,
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": 5,
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": 2,
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": 4,
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": 2,
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": 3,
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": 5,
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": 0,
+      "WolstenholmeConversePrimePowers.lemmaB": 6,
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": 9,
+      "WolstenholmeConversePrimePowers.lemmaB_prime": 8,
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": 7,
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": 8,
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": 8,
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": 6,
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": 8,
+      "WolstenholmeConversePrimePowers.familyT2pp": 10,
+      "WolstenholmeConversePrimePowers.familyT2ppp": 6,
+      "WolstenholmeConversePrimePowers.familyTwo": 5,
+      "WolstenholmeConversePrimePowers.passesC_27173": 0,
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": 0,
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": 0,
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": 0,
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": 0,
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": 0,
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": 6,
+      "WolstenholmeConversePrimePowers.step5_le_140": 8,
+      "WolstenholmeConversePrimePowers.familyT2": 8,
+      "WolstenholmeConversePrimePowers.cofactor_le_140": 6,
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": 4,
+      "WolstenholmeConversePrimePowers.corollary2": 6
+    },
+    "nonvacuity": {
+      "WolstenholmeConversePrimePowers.lemmaA": "∃ (p : ℕ) (a : ℕ) (n : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 1 ≤ a) (_ : p ^ a ∣ n), True",
+      "WolstenholmeConversePrimePowers.lemmaA_three": "∃ (a : ℕ) (n : ℕ) (_ : 1 ≤ a) (_ : 3 ^ a ∣ n), True",
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": "True",
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": "True",
+      "WolstenholmeConversePrimePowers.w_nine": "True",
+      "WolstenholmeConversePrimePowers.wolstenholme": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True",
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (k : ℕ) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True",
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True",
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": "∃ (p : ℕ) (k : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 3 ≤ k) (_ : 2 ≤ r) (_ : ¬WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6]), True",
+      "WolstenholmeConversePrimePowers.passesC_pow_one": "∃ (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 1 ≤ k) (_ : k ≤ 3), True",
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": "∃ (n : ℕ) (_ : 2 ≤ n), True",
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": "∃ (n : ℕ) (r : ℕ) (_ : 2 ∣ n) (_ : 2 ≤ n) (_ : 2 ≤ r), True",
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": "∃ (o : ℕ) (j : ℕ) (_ : Odd o) (_ : 3 ≤ o) (_ : 1 ≤ j), True",
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": "∃ (k : ℕ) (r : ℕ) (_ : 2 ≤ k) (_ : 3 ≤ k * r), True",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": "∃ (m : ℕ) (k : ℕ), True",
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": "∃ (m : ℕ) (k : ℕ) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (m : ℕ) (k : ℕ), True",
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": "True",
+      "WolstenholmeConversePrimePowers.lemmaB": "∃ (p : ℕ) (m : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : r ≤ 3), True",
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": "∃ (p : ℕ) (m : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 2 ≤ m) (_ : m < p) (_ : 1 ≤ r) (_ : p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1), True",
+      "WolstenholmeConversePrimePowers.lemmaB_prime": "∃ (p : ℕ) (m : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : m < p) (_ : 2 ≤ k) (_ : WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1), True",
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": "∃ (p : ℕ) (m : ℕ) (k : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : WolstenholmeConversePrimePowers.PassesC (m * p ^ k) r), True",
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : WolstenholmeConversePrimePowers.NoLargeSqFactor m) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : WolstenholmeConversePrimePowers.NoLargeSqFactor m) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : m < p) (_ : 2 ≤ k), True",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : m ≤ 12) (p : ℕ) (_ : Nat.Prime p) (_ : 2 * m < p), True",
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 12) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.familyT2pp": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : p < m) (_ : ¬p ∣ m) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.familyT2ppp": "∃ (m : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : ¬3 ∣ m) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.familyTwo": "∃ (m : ℕ) (k : ℕ) (_ : 3 ≤ m) (_ : Odd m) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.passesC_27173": "True",
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": "True",
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": "True",
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": "True",
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": "True",
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": "True",
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (p : ℕ) (_ : Nat.Prime p) (_ : 2 * m < p), True",
+      "WolstenholmeConversePrimePowers.step5_le_140": "∃ (m : ℕ) (p : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : 2 * m < p) (_ : p ∣ WolstenholmeConversePrimePowers.w m - 1) (_ : WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD m]), True",
+      "WolstenholmeConversePrimePowers.familyT2": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True",
+      "WolstenholmeConversePrimePowers.cofactor_le_140": "∃ (n : ℕ) (p : ℕ) (_ : Nat.Prime p) (_ : p ∣ n) (_ : 2 ≤ n / p ^ n.factorization p) (_ : n / p ^ n.factorization p ≤ 140), True",
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": "∃ (n : ℕ) (_ : 2 ≤ n) (_ : ¬Nat.Prime n) (_ : WolstenholmeConversePrimePowers.PassesC n 1), True",
+      "WolstenholmeConversePrimePowers.corollary2": "∃ (B : ℕ) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : p < B) (_ : 2 ≤ k), True"
+    },
+    "witnesses": {
+      "WolstenholmeConversePrimePowers.cofactor_le_140": [
+        "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.corollary2": [
+        "WolstenholmeConversePrimePowers.Sanity.corollary2_cited_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2_C23_of_noSq_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2_le_twelve": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2pp": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2pp_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2ppp": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq": [
+        "WolstenholmeConversePrimePowers.Sanity.familyT2prime_C1_of_noSq_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.familyTwo": [
+        "WolstenholmeConversePrimePowers.Sanity.familyTwo_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.lemmaA": [
+        "WolstenholmeConversePrimePowers.Sanity.lemmaA_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.lemmaA_three": [
+        "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.lemmaB": [
+        "WolstenholmeConversePrimePowers.Sanity.lemmaB_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.lemmaB_bounds": [
+        "WolstenholmeConversePrimePowers.Sanity.lemmaB_bounds_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.lemmaB_prime": [
+        "WolstenholmeConversePrimePowers.Sanity.lemmaB_prime_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140": [
+        "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_le_140_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve": [
+        "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_of_le_twelve_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.not_passesC_27173_two": [],
+      "WolstenholmeConversePrimePowers.not_passesC_of_even": [
+        "WolstenholmeConversePrimePowers.Sanity.not_passesC_of_even_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul": [
+        "WolstenholmeConversePrimePowers.Sanity.not_passesC_one_two_pow_mul_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six": [
+        "WolstenholmeConversePrimePowers.Sanity.not_passesC_pow_of_not_modEq_six_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.not_passesC_three_pow": [
+        "WolstenholmeConversePrimePowers.Sanity.not_passesC_three_pow_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five": [],
+      "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five": [],
+      "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two": [],
+      "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul": [],
+      "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three": [],
+      "WolstenholmeConversePrimePowers.passesC_27173": [],
+      "WolstenholmeConversePrimePowers.passesC_pow_one": [
+        "WolstenholmeConversePrimePowers.Sanity.passesC_pow_one_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.passesC_sq_three_iff": [
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.passesC_sq_two_iff": [
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC": [
+        "WolstenholmeConversePrimePowers.Sanity.pow_min_dvd_of_passesC_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.prefilter_exhaustiveness": [
+        "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.step5_le_140": [
+        "WolstenholmeConversePrimePowers.Sanity.step5_le_140_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four": [],
+      "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four": [],
+      "WolstenholmeConversePrimePowers.w_mod_four_ne_one": [
+        "WolstenholmeConversePrimePowers.Sanity.w_mod_four_ne_one_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube": [
+        "WolstenholmeConversePrimePowers.Sanity.w_mul_pow_modEq_cube_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq": [
+        "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine": [
+        "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nine_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_nine": [],
+      "WolstenholmeConversePrimePowers.w_pow_modEq_six": [
+        "WolstenholmeConversePrimePowers.Sanity.w_pow_modEq_six_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_three_pow_modEq": [
+        "WolstenholmeConversePrimePowers.Sanity.w_three_pow_modEq_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.w_two_mul_mod_four": [
+        "WolstenholmeConversePrimePowers.Sanity.w_three_pow_modEq_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_nonvacuous"
+      ],
+      "WolstenholmeConversePrimePowers.wolstenholme": [
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+        "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous"
+      ]
+    },
+    "surface": [
+      "WolstenholmeConversePrimePowers.w",
+      "WolstenholmeConversePrimePowers.PassesC",
+      "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+      "WolstenholmeConversePrimePowers.rad",
+      "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp",
+      "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp.mk"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WolstenholmeConversePrimePowers.cofactor_le_140",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaA",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaB",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.lemmaB_prime",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.step5_le_140",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WolstenholmeConversePrimePowers.w",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_at_2_3",
+        "statement": "WolstenholmeConversePrimePowers.w (2 * 2) % 4 = WolstenholmeConversePrimePowers.w 2 % 4 ∧ (WolstenholmeConversePrimePowers.w (2 * 3) + WolstenholmeConversePrimePowers.w 3) % 4 = 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.three_sq_dvd_w_three_sub_one",
+        "statement": "3 ^ 2 ∣ WolstenholmeConversePrimePowers.w 3 - 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_nine_one_not_two",
+        "statement": "WolstenholmeConversePrimePowers.PassesC 9 1 ∧ ¬WolstenholmeConversePrimePowers.PassesC 9 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_pow_one_nonvacuous",
+        "statement": "∃ (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 1 ≤ k) (_ : k ≤ 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.rad",
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_at_27173",
+        "statement": "Odd 27173 ∧ WolstenholmeConversePrimePowers.w 27173 ≡ 1 [MOD WolstenholmeConversePrimePowers.rad 27173]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_nine_eq",
+        "statement": "WolstenholmeConversePrimePowers.w 9 = 24310"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+        "statement": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_wolstenholmePrimesBelowHyp_nil_16844",
+        "statement": "¬WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp [] 16844"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_nonvacuous",
+        "statement": "∃ (m : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : ¬3 ∣ m) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 1 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.NoLargeSqFactor"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_noLargeSqFactor_one",
+        "statement": "¬WolstenholmeConversePrimePowers.NoLargeSqFactor 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_nonvacuous",
+        "statement": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 12) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_three_pow_nonvacuous",
+        "statement": "∃ (k : ℕ) (r : ℕ) (_ : 2 ≤ k) (_ : 3 ≤ k * r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.rad"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.rad_twelve",
+        "statement": "WolstenholmeConversePrimePowers.rad 12 = 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_five_eq",
+        "statement": "WolstenholmeConversePrimePowers.w 5 = 126"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nonvacuous",
+        "statement": "∃ (_m : ℕ) (k : ℕ) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.corollary2_nonvacuous",
+        "statement": "∃ (B : ℕ) (_ : WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp [16843, 2124679] B) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : p < B) (_ : 2 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.rad"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.rad_twelve_ne_twelve",
+        "statement": "WolstenholmeConversePrimePowers.rad 12 ≠ 12"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyTwo_nonvacuous",
+        "statement": "∃ (m : ℕ) (k : ℕ) (_ : 3 ≤ m) (_ : Odd m) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_zero_eq",
+        "statement": "WolstenholmeConversePrimePowers.w 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+        "statement": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.step5_hyps_at_29",
+        "statement": "937 ∣ WolstenholmeConversePrimePowers.w 29 - 1 ∧ WolstenholmeConversePrimePowers.w (29 * 937) ≡ 1 [MOD 29]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_pow_of_not_modEq_six_nonvacuous",
+        "statement": "∃ (p : ℕ) (k : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 3 ≤ k) (_ : 2 ≤ r) (_ : ¬WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6]), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.two_mul_w_five",
+        "statement": "2 * WolstenholmeConversePrimePowers.w 5 = Nat.centralBinom 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_one_two_pow_mul_nonvacuous",
+        "statement": "∃ (o : ℕ) (j : ℕ) (_ : Odd o) (_ : 3 ≤ o) (_ : 1 ≤ j), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_16843_sq_two",
+        "statement": "WolstenholmeConversePrimePowers.PassesC (16843 ^ 2) 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2pp_at_35",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC (35 * 13 ^ 4) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaB_bounds_nonvacuous",
+        "statement": "∃ (p : ℕ) (m : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 2 ≤ m) (_ : m < p) (_ : 1 ≤ r) (_ : p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2pp_nonvacuous",
+        "statement": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : p < m) (_ : ¬p ∣ m) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.wolstenholmePrimesBelowHyp_17",
+        "statement": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp [16843, 2124679] 17"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_twentyfive_one",
+        "statement": "WolstenholmeConversePrimePowers.PassesC 25 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_four_one",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC 4 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous",
+        "statement": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_at_9",
+        "statement": "WolstenholmeConversePrimePowers.w 9 ≡ WolstenholmeConversePrimePowers.w 3 [MOD 3 ^ 5]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.step5_le_140_nonvacuous",
+        "statement": "∃ (m : ℕ) (p : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : 2 * m < p) (_ : p ∣ WolstenholmeConversePrimePowers.w m - 1) (_ : WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD m]), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_one_eq",
+        "statement": "WolstenholmeConversePrimePowers.w 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_mod_four_ne_one_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 2 ≤ n) (_ : ¬Nat.Prime n) (_ : WolstenholmeConversePrimePowers.PassesC n 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_w_25_modEq_w_1",
+        "statement": "¬WolstenholmeConversePrimePowers.w 25 ≡ WolstenholmeConversePrimePowers.w 1 [MOD 5 ^ 6]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.corollary2_at_17",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC (13 ^ 2) 3 ∧ ¬WolstenholmeConversePrimePowers.PassesC (13 ^ 2) 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.corollary2_cited_nonvacuous",
+        "statement": "∃ (B : ℕ) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : p < B) (_ : 2 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_pow_modEq_six_nonvacuous",
+        "statement": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (k : ℕ) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2_at_140",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC (140 * 1000003 ^ 2) 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_three_pow_modEq_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_at_11",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC (11 * 53) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_five_three",
+        "statement": "WolstenholmeConversePrimePowers.PassesC 5 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_three_two_not_three",
+        "statement": "WolstenholmeConversePrimePowers.PassesC 3 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC 3 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_nonvacuous",
+        "statement": "∃ (a : ℕ) (n : ℕ) (_ : 1 ≤ a) (_ : 3 ^ a ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_mul_pow_modEq_cube_nonvacuous",
+        "statement": "∃ (p : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_m : ℕ) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_twentyfive_two",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC 25 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.passesC_seven_three",
+        "statement": "WolstenholmeConversePrimePowers.PassesC 7 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_le_140_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (p : ℕ) (_ : Nat.Prime p) (_ : 2 * m < p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.NoLargeSqFactor"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_twelve",
+        "statement": "WolstenholmeConversePrimePowers.NoLargeSqFactor 12"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2_nonvacuous",
+        "statement": "∃ (m : ℕ) (p : ℕ) (k : ℕ) (_ : 2 ≤ m) (_ : m ≤ 140) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaB_prime_nonvacuous",
+        "statement": "∃ (p : ℕ) (m : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : m < p) (_ : 2 ≤ k) (_ : WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.NoLargeSqFactor"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2prime_C1_of_noSq_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : WolstenholmeConversePrimePowers.NoLargeSqFactor m) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : m < p) (_ : 2 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.NoLargeSqFactor"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2_C23_of_noSq_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : WolstenholmeConversePrimePowers.NoLargeSqFactor m) (p : ℕ) (k : ℕ) (_ : Nat.Prime p) (_ : m < p) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaA_nonvacuous",
+        "statement": "∃ (p : ℕ) (a : ℕ) (n : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : 1 ≤ a) (_ : p ^ a ∣ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_at_5",
+        "statement": "¬WolstenholmeConversePrimePowers.PassesC (5 * 3 ^ 7) 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nine_nonvacuous",
+        "statement": "∃ (_m : ℕ) (_k : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.not_passesC_of_even_nonvacuous",
+        "statement": "∃ (n : ℕ) (r : ℕ) (_ : 2 ∣ n) (_ : 2 ≤ n) (_ : 2 ≤ r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.pow_min_dvd_of_passesC_nonvacuous",
+        "statement": "∃ (p : ℕ) (m : ℕ) (k : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : WolstenholmeConversePrimePowers.PassesC (m * p ^ k) r), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_nonvacuous",
+        "statement": "∃ (n : ℕ) (p : ℕ) (_ : Nat.Prime p) (_ : p ∣ n) (_ : 2 ≤ n / p ^ n.factorization p) (_ : n / p ^ n.factorization p ≤ 140), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.w"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaA_at_25",
+        "statement": "WolstenholmeConversePrimePowers.w 25 ≡ WolstenholmeConversePrimePowers.w 5 [MOD 5 ^ 6]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_of_le_twelve_nonvacuous",
+        "statement": "∃ (m : ℕ) (_ : 2 ≤ m) (_ : m ≤ 12) (p : ℕ) (_ : Nat.Prime p) (_ : 2 * m < p), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WolstenholmeConversePrimePowers.Sanity.lemmaB_nonvacuous",
+        "statement": "∃ (p : ℕ) (_m : ℕ) (r : ℕ) (_ : Nat.Prime p) (_ : 5 ≤ p) (_ : r ≤ 3), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WolstenholmeConversePrimePowers.PassesC"
+        ],
+        "name": "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_at_27173",
+        "statement": "(WolstenholmeConversePrimePowers.PassesC 27173 1 ↔ 27173 = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC 27173 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC 27173 3"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "b1162eb59b579b8dd7c3aa680d2a337a4f92953dd58920c9aea5f55051a790ee",
+    "cited_hypotheses": [
+      "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp"
+    ],
+    "cited_binders": {
+      "WolstenholmeConversePrimePowers.corollary2": [
+        "H"
+      ]
+    }
+  },
+  "target": "WolstenholmeConversePrimePowers",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "WolstenholmeConversePrimePowers/Sanity.lean",
+  "source_doc": "/work/build/wolstenholme-converse-prime-powers/lean/sources/claims.md",
+  "source_files": 18,
+  "sources_sha256": "ca8f1c93997a0cc8632faf62a943e89fcdf9666f6a4c75cf0573e5e25b11b34e",
+  "per_file_sha256": {
+    "WolstenholmeConversePrimePowers.lean": "b14bfa84e61826b60e9730ca6f25302fc8c5643d9e2d40df7064506d200f4093",
+    "WolstenholmeConversePrimePowers/Basic.lean": "b8c293c7cd1124d963eef8ace66df443b51fa634cbfa8d32a0133a0f156417b0",
+    "WolstenholmeConversePrimePowers/Defs.lean": "6816b78ef5ffa27cc54e1e830330ec07b2d7df36a7d56ddd9b4181fc6597531b",
+    "WolstenholmeConversePrimePowers/External.lean": "95e8fe173d96ec7c8ff85712d0cee0f84e93cf4a63f3a7a10e411b113296a31b",
+    "WolstenholmeConversePrimePowers/Families.lean": "2c28f1265b9ae99d9ec63871d7a2a2d089977ec040ac29a1844bffd72655d8b8",
+    "WolstenholmeConversePrimePowers/Jacobsthal.lean": "a6a01d4367695419e4c46feefa532e1b375882ed9e0157f2f0f11e43309ea6f0",
+    "WolstenholmeConversePrimePowers/Kernel.lean": "e93ce46c2b992f3de7ed2639acfdedb25f5a6163d99bfbb31d7315993ef35e92",
+    "WolstenholmeConversePrimePowers/Pocklington.lean": "f6170b8887c23431806596e5855d623ac1b36567d7ba70cce46bf68172f7e640",
+    "WolstenholmeConversePrimePowers/Prefilter.lean": "f78a03822f5668647e89d3a8a5d83b643dfd600f988b89529add8a8a33956086",
+    "WolstenholmeConversePrimePowers/PrimeCert.lean": "0dbf818a12c72a554710edc474265b27ff4c56ecb5340fba476f34f41580a6d1",
+    "WolstenholmeConversePrimePowers/PrimeCertLarge.lean": "2a0787060a2ea57e32073f766d1fd6c9792edc51fd2531e4a4c6c8bf8e1e1967",
+    "WolstenholmeConversePrimePowers/PrimePowers.lean": "ad46fa3494b949ccf9a0af2f05c73bb989f7be0cf710b5409cb95c3a89d1e6fb",
+    "WolstenholmeConversePrimePowers/Sanity.lean": "8a774f90d8b952cb8e185222b4900db5273e7862a837b0cfb02a86c0b58615b1",
+    "WolstenholmeConversePrimePowers/SmallPrimeFamilies.lean": "04f2e266f397af096bba48246db4d1f67c132d4b97367a341bb9ed869274a0ab",
+    "WolstenholmeConversePrimePowers/T2Cert.lean": "6a34f805d4b4b2eb0b0181304b75bd4740d127f1c7c0ee942c2361ce9ef7e9e1",
+    "WolstenholmeConversePrimePowers/T2Data.lean": "ec080fcc11e68ebec0644588ad234ca4c1314c4a4d88ebcfb6e305d3618e2289",
+    "WolstenholmeConversePrimePowers/Verify.lean": "ea08391fb42ef314215a5045e37133d5a44bb7e9e3fdf423929f0ec5be1e07e5",
+    "WolstenholmeConversePrimePowers/Witnesses.lean": "f8d3947faa60ffe44df4c170be9a99697313f370b6f30b31c9da237f524f6c84"
+  },
+  "inputs_sha256": {
+    "WolstenholmeConversePrimePowers/Verify.lean": "ea08391fb42ef314215a5045e37133d5a44bb7e9e3fdf423929f0ec5be1e07e5",
+    "WolstenholmeConversePrimePowers.lean": "b14bfa84e61826b60e9730ca6f25302fc8c5643d9e2d40df7064506d200f4093",
+    "WolstenholmeConversePrimePowers/Basic.lean": "b8c293c7cd1124d963eef8ace66df443b51fa634cbfa8d32a0133a0f156417b0",
+    "WolstenholmeConversePrimePowers/Defs.lean": "6816b78ef5ffa27cc54e1e830330ec07b2d7df36a7d56ddd9b4181fc6597531b",
+    "WolstenholmeConversePrimePowers/External.lean": "95e8fe173d96ec7c8ff85712d0cee0f84e93cf4a63f3a7a10e411b113296a31b",
+    "WolstenholmeConversePrimePowers/Families.lean": "2c28f1265b9ae99d9ec63871d7a2a2d089977ec040ac29a1844bffd72655d8b8",
+    "WolstenholmeConversePrimePowers/Jacobsthal.lean": "a6a01d4367695419e4c46feefa532e1b375882ed9e0157f2f0f11e43309ea6f0",
+    "WolstenholmeConversePrimePowers/Kernel.lean": "e93ce46c2b992f3de7ed2639acfdedb25f5a6163d99bfbb31d7315993ef35e92",
+    "WolstenholmeConversePrimePowers/Pocklington.lean": "f6170b8887c23431806596e5855d623ac1b36567d7ba70cce46bf68172f7e640",
+    "WolstenholmeConversePrimePowers/Prefilter.lean": "f78a03822f5668647e89d3a8a5d83b643dfd600f988b89529add8a8a33956086",
+    "WolstenholmeConversePrimePowers/PrimeCert.lean": "0dbf818a12c72a554710edc474265b27ff4c56ecb5340fba476f34f41580a6d1",
+    "WolstenholmeConversePrimePowers/PrimeCertLarge.lean": "2a0787060a2ea57e32073f766d1fd6c9792edc51fd2531e4a4c6c8bf8e1e1967",
+    "WolstenholmeConversePrimePowers/PrimePowers.lean": "ad46fa3494b949ccf9a0af2f05c73bb989f7be0cf710b5409cb95c3a89d1e6fb",
+    "WolstenholmeConversePrimePowers/SmallPrimeFamilies.lean": "04f2e266f397af096bba48246db4d1f67c132d4b97367a341bb9ed869274a0ab",
+    "WolstenholmeConversePrimePowers/T2Cert.lean": "6a34f805d4b4b2eb0b0181304b75bd4740d127f1c7c0ee942c2361ce9ef7e9e1",
+    "WolstenholmeConversePrimePowers/T2Data.lean": "ec080fcc11e68ebec0644588ad234ca4c1314c4a4d88ebcfb6e305d3618e2289",
+    "WolstenholmeConversePrimePowers/Witnesses.lean": "f8d3947faa60ffe44df4c170be9a99697313f370b6f30b31c9da237f524f6c84",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8"
+  },
+  "per_file_code_signatures": {
+    "WolstenholmeConversePrimePowers.lean": {
+      "code_sha256": "69e7f00865e4d492e78f97d8af9cee91c954c7af5f731634524f0f742df7454f",
+      "code_lines": 16,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Basic.lean": {
+      "code_sha256": "4a92187095c018b53f7ff14c9e78661fd2d7cfea763eba229eb5fba870c07c39",
+      "code_lines": 115,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Defs.lean": {
+      "code_sha256": "621c8a25bee375bf8b9e4ae61ca725517ebd1667ee58aa9bbc6e1ec6d1bcaa45",
+      "code_lines": 8,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/External.lean": {
+      "code_sha256": "ba52a25a3d3043537ea83918b5445bfd43670c3ba1e2b9ddfbfe32a570ed590b",
+      "code_lines": 144,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "mod_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "mod_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Families.lean": {
+      "code_sha256": "e8a85e2dc1acc94603be430b9b332b958fe90fefde5d09d2789f6bde915a683d",
+      "code_lines": 130,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Jacobsthal.lean": {
+      "code_sha256": "09bac80793488bd2471f7dbfc744536d1f0095403f007cc48c013788f24fc0d1",
+      "code_lines": 266,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "mod_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Kernel.lean": {
+      "code_sha256": "7ac807979554f5993770cdf7122f755f5411eb5aefd4e7152b2ae22b0f149524",
+      "code_lines": 102,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Pocklington.lean": {
+      "code_sha256": "fb8da7de28104fbd1629c20c1fe63577e55a6f56af6fb73f35a746095e08adee",
+      "code_lines": 192,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "mod_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "mod_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Prefilter.lean": {
+      "code_sha256": "f51ebb2249bbd99c2bafe5b59414c150d78bb27dd364e054329c41e7965674f4",
+      "code_lines": 329,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/PrimeCert.lean": {
+      "code_sha256": "ac4e2bfb2557a6df8566592dcff8f2768bcbb2de710129dce7d28898a9b75170",
+      "code_lines": 30,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/PrimeCertLarge.lean": {
+      "code_sha256": "2b83a44b66c18379c65a23482d13828323542126679e16638c8465597ee287d2",
+      "code_lines": 377,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          365,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/PrimePowers.lean": {
+      "code_sha256": "fb7e4f1dcc4187d700c999c396b8e52cb82834479e45f93c5c4f656b7096c155",
+      "code_lines": 185,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Sanity.lean": {
+      "code_sha256": "11aba1ad717606be502e4d98d1e1bee72c29f486acb6ded6d3ef22cf60f36822",
+      "code_lines": 221,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "mod_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/SmallPrimeFamilies.lean": {
+      "code_sha256": "fe6ea179f853b82d4675ca5e6fee2ac908653b6c8063769941234f51fde00ab5",
+      "code_lines": 142,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/T2Cert.lean": {
+      "code_sha256": "26357766795c019c204ee55114669bb35e6c788a6e39703ec2388cf98e6d898e",
+      "code_lines": 111,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/T2Data.lean": {
+      "code_sha256": "95209fec31a075556979b3a74dc7dde746d9f151859354117eeb97121829c21a",
+      "code_lines": 971,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          384,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          760,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Verify.lean": {
+      "code_sha256": "5ad18f3dccbee04300fdc7477f38161ba12a265da383b56a0322d7a83f620afe",
+      "code_lines": 282,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WolstenholmeConversePrimePowers/Witnesses.lean": {
+      "code_sha256": "338400ae9210c36facab3f52dd3a5652fb7746c14c0592a314403974eedd0202",
+      "code_lines": 190,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+    "lakefile.toml": "13ce5f8956682ac190390132b9d27ba5374d0dc78cc6c98cd196b091ab44bd7b"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "fidelity_graded": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "WolstenholmeConversePrimePowers.Sanity.w_zero_eq",
+      "WolstenholmeConversePrimePowers.Sanity.w_one_eq",
+      "WolstenholmeConversePrimePowers.Sanity.w_five_eq",
+      "WolstenholmeConversePrimePowers.Sanity.two_mul_w_five",
+      "WolstenholmeConversePrimePowers.Sanity.w_nine_eq",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_five_three",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_seven_three",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_three_two_not_three",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_four_one",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_nine_one_not_two",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_twentyfive_one",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_twentyfive_two",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_16843_sq_two",
+      "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_twelve",
+      "WolstenholmeConversePrimePowers.Sanity.not_noLargeSqFactor_one",
+      "WolstenholmeConversePrimePowers.Sanity.three_sq_dvd_w_three_sub_one",
+      "WolstenholmeConversePrimePowers.Sanity.rad_twelve",
+      "WolstenholmeConversePrimePowers.Sanity.rad_twelve_ne_twelve",
+      "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_at_2_3",
+      "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_at_27173",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaA_at_25",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_at_9",
+      "WolstenholmeConversePrimePowers.Sanity.not_w_25_modEq_w_1",
+      "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_at_27173",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2_at_140",
+      "WolstenholmeConversePrimePowers.Sanity.step5_hyps_at_29",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2pp_at_35",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_at_5",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_at_11",
+      "WolstenholmeConversePrimePowers.Sanity.wolstenholmePrimesBelowHyp_17",
+      "WolstenholmeConversePrimePowers.Sanity.not_wolstenholmePrimesBelowHyp_nil_16844",
+      "WolstenholmeConversePrimePowers.Sanity.corollary2_at_17",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaA_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_pow_modEq_six_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_pow_of_not_modEq_six_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.passesC_pow_one_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_mod_four_ne_one_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_of_even_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_one_two_pow_mul_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_three_pow_modEq_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.not_passesC_three_pow_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nine_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.w_mul_pow_modEq_cube_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaB_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaB_bounds_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.lemmaB_prime_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.pow_min_dvd_of_passesC_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2_C23_of_noSq_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2prime_C1_of_noSq_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_of_le_twelve_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2pp_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyTwo_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_le_140_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.step5_le_140_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.familyT2_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.corollary2_nonvacuous",
+      "WolstenholmeConversePrimePowers.Sanity.corollary2_cited_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 35,
+    "positive_tests": 18,
+    "negative_tests": 14,
+    "errors": []
+  },
+  "blind_spec": null
+}

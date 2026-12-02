@@ -1,0 +1,378 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+      "type": "ℕ → Prop",
+      "value": "fun (m : ℕ) => ∀ (p : ℕ), Nat.Prime p → 2 * m < p → ¬p ^ 2 ∣ WolstenholmeConversePrimePowers.w m - 1"
+    },
+    {
+      "kind": "def",
+      "name": "WolstenholmeConversePrimePowers.PassesC",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (n r : ℕ) => WolstenholmeConversePrimePowers.w n ≡ 1 [MOD n ^ r]"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "mem_of_modEq",
+              "type": "∀ (p : ℕ), Nat.Prime p → 5 ≤ p → p < B → WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 4] → p ∈ S"
+            }
+          ],
+          "name": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp.mk",
+          "type": "∀ {S : List ℕ} {B : ℕ},\n  (∀ (p : ℕ), Nat.Prime p → 5 ≤ p → p < B → WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 4] → p ∈ S) →\n    WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp S B"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "mem_of_modEq",
+          "projection": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp.mem_of_modEq",
+          "type": "∀ (p : ℕ), Nat.Prime p → 5 ≤ p → p < B → WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 4] → p ∈ S"
+        }
+      ],
+      "kind": "structure",
+      "name": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp",
+      "type": "List ℕ → ℕ → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "WolstenholmeConversePrimePowers.rad",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ∏ p ∈ n.primeFactors, p"
+    },
+    {
+      "kind": "def",
+      "name": "WolstenholmeConversePrimePowers.w",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => (2 * n - 1).choose (n - 1)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.cofactor_le_140",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_prime",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.step5_le_140",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.w",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "WolstenholmeConversePrimePowers.cofactor_le_140",
+      "statement": "∀ {n p : ℕ}, Nat.Prime p → p ∣ n → 2 ≤ n / p ^ n.factorization p → n / p ^ n.factorization p ≤ 140 → (WolstenholmeConversePrimePowers.PassesC n 1 ↔ n = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC n 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC n 3",
+      "statement_sha256": "af22bf4b9ed3d17d833ddc82c1d1e0ee4446bf7ef67ecd0c55265c2cc5d8c191",
+      "statement_typed": "∀ {n p : ℕ}, Nat.Prime p → p ∣ n → 2 ≤ n / p ^ (n.factorization : ℕ → ℕ) p → n / p ^ (n.factorization : ℕ → ℕ) p ≤ 140 → (WolstenholmeConversePrimePowers.PassesC n 1 ↔ n = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC n 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC n 3"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.corollary2",
+      "statement": "∀ {B : ℕ}, WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp [16843, 2124679] B → ∀ {p k : ℕ}, Nat.Prime p → p < B → 2 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (p ^ k) 3 ∧ (WolstenholmeConversePrimePowers.PassesC (p ^ k) 2 ↔ k = 2 ∧ (p = 16843 ∨ p = 2124679))",
+      "statement_sha256": "07405eaae477dfe379670ff6cdd44caac442836c523307963135973c6920e496"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2",
+      "statement": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → m < p → 1 ≤ k → (WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 ↔ m * p ^ k = 27173) ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "statement_sha256": "26f4dba4028c710d13845c76953326a28cddd9eac3adc9d1ba56576ec60b1347"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → WolstenholmeConversePrimePowers.NoLargeSqFactor m → ∀ {p k : ℕ}, Nat.Prime p → m < p → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "statement_sha256": "a3e9af33086e1e117ddfe7f91d9b010d3c0c241754a771007e35efec9ff45664"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2_le_twelve",
+      "statement": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 12 → Nat.Prime p → m < p → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 2 ∧ ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 3",
+      "statement_sha256": "da93b28f5967c4f2758e65a4deeedb4a66c145b798595aef5d2150b905cd9a70"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2pp",
+      "statement": "∀ {m p k : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → 5 ≤ p → p < m → ¬p ∣ m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1",
+      "statement_sha256": "15d7bd553a22240227a349d5923a54e70c8e35049977d8be2e80e437dda5ed3d"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2ppp",
+      "statement": "∀ {m k : ℕ}, 2 ≤ m → m ≤ 140 → ¬3 ∣ m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * 3 ^ k) 1",
+      "statement_sha256": "78c2dea058a924144d4cb1c347d60b8bfea7b76c5e3b2d3742a91ab6563ae2fc"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → WolstenholmeConversePrimePowers.NoLargeSqFactor m → ∀ {p k : ℕ}, Nat.Prime p → m < p → 2 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1",
+      "statement_sha256": "624b669bb32f136fa55f6a2cbd0381473a0c929e9bd2d52ed09fd0587c29c888"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.familyTwo",
+      "statement": "∀ {m k : ℕ}, 3 ≤ m → Odd m → 1 ≤ k → ¬WolstenholmeConversePrimePowers.PassesC (m * 2 ^ k) 1",
+      "statement_sha256": "2f2ce4f1634c61e7baf0ef0cbcabb276b3febd2dceb9e9778da493a66d6c7257"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.lemmaA",
+      "statement": "∀ {p a n : ℕ}, Nat.Prime p → 5 ≤ p → 1 ≤ a → p ^ a ∣ n → WolstenholmeConversePrimePowers.w n ≡ WolstenholmeConversePrimePowers.w (n / p) [MOD p ^ (3 * a)]",
+      "statement_sha256": "e4404e4accf59523796095c671cd89595d95b4be302108e8482c2b10e53a63a8"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "statement": "∀ {a n : ℕ}, 1 ≤ a → 3 ^ a ∣ n → WolstenholmeConversePrimePowers.w n ≡ WolstenholmeConversePrimePowers.w (n / 3) [MOD 3 ^ (3 * a - 1)]",
+      "statement_sha256": "840795b4203ea3e17bdfee5313c01cc50e72493ddb765eefba058e8710b0bd62"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.lemmaB",
+      "statement": "∀ {p m r : ℕ}, Nat.Prime p → 5 ≤ p → r ≤ 3 → (WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD p ^ r] ↔ p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1)",
+      "statement_sha256": "b60a29eb98f568f333386338834970311665ed31042e3857178cab89ee093d72"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+      "statement": "∀ {p m r : ℕ}, Nat.Prime p → 5 ≤ p → 2 ≤ m → m < p → 1 ≤ r → p ^ r ∣ WolstenholmeConversePrimePowers.w m - 1 → 2 * m < p ∧ p ^ r ≤ WolstenholmeConversePrimePowers.w m - 1",
+      "statement_sha256": "3f9c80edc5fee4f021769d23dc2afabdea00bfd91e330bafb73a66282d7d560a"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.lemmaB_prime",
+      "statement": "∀ {p m k : ℕ}, Nat.Prime p → 5 ≤ p → m < p → 2 ≤ k → WolstenholmeConversePrimePowers.PassesC (m * p ^ k) 1 → p ^ 2 ∣ WolstenholmeConversePrimePowers.w m - 1 ∧ 2 * m < p",
+      "statement_sha256": "bc00b83f5f7e3b7aad03010832dec0c4a2ed06e7a0d60ff16b4f8990e5a654d6"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → m ≤ 140 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "statement_sha256": "0b2c8ec600b7cfeae2f0c859c7d1957ef82518ae8e818cda0d66415f165efd63"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve",
+      "statement": "∀ {m : ℕ}, 2 ≤ m → m ≤ 12 → WolstenholmeConversePrimePowers.NoLargeSqFactor m",
+      "statement_sha256": "65401eff95e4e59dd8384fd8cdebdcc504a1915dd1b27419f30fcb7f7828cbdc"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_passesC_27173_two",
+      "statement": "¬WolstenholmeConversePrimePowers.PassesC 27173 2",
+      "statement_sha256": "8dd19006b09e42947a3b460d06d5a6a2a18dfa17f502ec6ff62b9a52cb32ace6"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_passesC_of_even",
+      "statement": "∀ {n r : ℕ}, 2 ∣ n → 2 ≤ n → 2 ≤ r → ¬WolstenholmeConversePrimePowers.PassesC n r",
+      "statement_sha256": "f51a23c74baa8a2c348aab5a5349b223c8046dc64e75332b59e1ddb01683c4d4"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul",
+      "statement": "∀ {o j : ℕ}, Odd o → 3 ≤ o → 1 ≤ j → ¬WolstenholmeConversePrimePowers.PassesC (2 ^ j * o) 1",
+      "statement_sha256": "f051eebc0e78854a1f1ad9173f6a440ecaf40644b8c0dbe5d72568a95d886f4b"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six",
+      "statement": "∀ {p k r : ℕ}, Nat.Prime p → 5 ≤ p → 3 ≤ k → 2 ≤ r → ¬WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6] → ¬WolstenholmeConversePrimePowers.PassesC (p ^ k) r",
+      "statement_sha256": "b5b58b6525c1930cf05c0dc553bc5e68b21ae31e988a96f721e97aa65f4d2958"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_passesC_three_pow",
+      "statement": "∀ {k r : ℕ}, 2 ≤ k → 3 ≤ k * r → ¬WolstenholmeConversePrimePowers.PassesC (3 ^ k) r",
+      "statement_sha256": "77ca5a0d6b5920ab85d51be09351438364ea99261ffd445b6d99b28d022d983a"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five",
+      "statement": "¬WolstenholmeConversePrimePowers.w 16843 ≡ 1 [MOD 16843 ^ 5]",
+      "statement_sha256": "d6dea27294a7d3c64bcac004a72f573f07eed7ba690977dfe2321a4d9b46d71a"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five",
+      "statement": "¬WolstenholmeConversePrimePowers.w 2124679 ≡ 1 [MOD 2124679 ^ 5]",
+      "statement_sha256": "11831d01d9b52ac148ef4f983eca015465097fcb6cafdbf36a7cede4c93b66fa"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two",
+      "statement": "¬WolstenholmeConversePrimePowers.w 4 ≡ WolstenholmeConversePrimePowers.w 2 [MOD 2 ^ 6]",
+      "statement_sha256": "74bec559f7ffb04a1228fcacc81d6f16c6a85a7b624790dc0f8c57e2fef5f9ae"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul",
+      "statement": "¬WolstenholmeConversePrimePowers.w (2 * 5 ^ 2) ≡ WolstenholmeConversePrimePowers.w 2 [MOD 5 ^ (3 * 2)]",
+      "statement_sha256": "b9b3b622aee75de958d077afef8fb794edc2ee919fa81f550bf636d6b25e8c01"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three",
+      "statement": "¬WolstenholmeConversePrimePowers.w 9 ≡ WolstenholmeConversePrimePowers.w 3 [MOD 3 ^ 6]",
+      "statement_sha256": "bcdbed3186c1b27f205486b819439ddda280af8d6cdaacee5d9dff9d14ddf9e6"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.passesC_27173",
+      "statement": "WolstenholmeConversePrimePowers.PassesC 27173 1",
+      "statement_sha256": "adde5d5bfa848694061b4333c2140eb003bd22f84510ca23553e2e11ff56791f"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.passesC_pow_one",
+      "statement": "∀ {p k : ℕ}, Nat.Prime p → 5 ≤ p → 1 ≤ k → k ≤ 3 → WolstenholmeConversePrimePowers.PassesC (p ^ k) 1",
+      "statement_sha256": "337e36484602eee99ffcac1896ff2545f97c0456ff1d428d55c03cdf558144c6"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.passesC_sq_three_iff",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → (WolstenholmeConversePrimePowers.PassesC (p ^ 2) 3 ↔ WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 6])",
+      "statement_sha256": "5aeede947b330bad6584a5f0d845b42f41b0c01f45d2550f1893e60b2c7f818a"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.passesC_sq_two_iff",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → (WolstenholmeConversePrimePowers.PassesC (p ^ 2) 2 ↔ WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 4])",
+      "statement_sha256": "071e8596213b41a57fd48ef91dd26ac818e05c15a3c7650fa72add2690fa82e6"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+      "statement": "∀ {p m k r : ℕ}, Nat.Prime p → 5 ≤ p → WolstenholmeConversePrimePowers.PassesC (m * p ^ k) r → p ^ min (r * k) 3 ∣ WolstenholmeConversePrimePowers.w m - 1",
+      "statement_sha256": "7fe6c7a78e2cd011342ff40eac7caff0c96e6788b519cab110840018717c0746"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.prefilter_exhaustiveness",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → ¬Nat.Prime n → WolstenholmeConversePrimePowers.PassesC n 1 → Odd n ∧ WolstenholmeConversePrimePowers.w n ≡ 1 [MOD WolstenholmeConversePrimePowers.rad n] ∧ (∀ (p : ℕ), Nat.Prime p → p ∣ n → (∀ d ∈ p.digits n, 2 * d < p) ∧ (List.map (fun (d : ℕ) => (2 * d).choose d) (p.digits n)).prod ≡ 2 [MOD p]) ∧ (∃ (p : ℕ) (m : ℕ), Nat.Prime p ∧ 3 ≤ p ∧ Odd m ∧ 3 ≤ m ∧ n = p * m ∧ (∀ (r : ℕ), Nat.Prime r → r ∣ m → r ≤ p) ∧ (2 * m < p ∧ WolstenholmeConversePrimePowers.w m ≡ 1 [MOD p] ∨ p ^ 2 ≤ n)) ∧ ∃ (q : ℕ) (m' : ℕ), Nat.Prime q ∧ 3 ≤ q ∧ Odd m' ∧ 3 ≤ m' ∧ n = q * m' ∧ q ^ 2 ≤ n ∧ (∀ (r : ℕ), Nat.Prime r → r ∣ m' → q ≤ r) ∧ (q ^ 3 ≤ n ∨ Nat.Prime m')",
+      "statement_sha256": "7c6550cbd226bcbf74967b3ac035398f46b5cdf332dc5244b7767f6c9f165ca4"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.step5_le_140",
+      "statement": "∀ {m p : ℕ}, 2 ≤ m → m ≤ 140 → Nat.Prime p → 2 * m < p → p ∣ WolstenholmeConversePrimePowers.w m - 1 → WolstenholmeConversePrimePowers.w (m * p) ≡ 1 [MOD m] → m = 29 ∧ p = 937",
+      "statement_sha256": "747683eac9b1f259582b5bb688d816a552ef6a631135790169e963148a0a5cbd"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four",
+      "statement": "WolstenholmeConversePrimePowers.w 16843 ≡ 1 [MOD 16843 ^ 4]",
+      "statement_sha256": "206ee4fa4a21f86211ad4d24692cac8dacd42786f1feb4ab6aa8a09a7d39553d"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four",
+      "statement": "WolstenholmeConversePrimePowers.w 2124679 ≡ 1 [MOD 2124679 ^ 4]",
+      "statement_sha256": "20b8ac61f936ed26d14f405bed7f45f0b3bd706c5e173b8d500e3bb8e8119a4c"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+      "statement": "∀ {n : ℕ}, 2 ≤ n → WolstenholmeConversePrimePowers.w n % 4 ≠ 1",
+      "statement_sha256": "2c51b845281b5773e0bfffe585eb5cc692d26bf18fc0beb2e301f5e081b2755f"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ∀ (m k : ℕ), WolstenholmeConversePrimePowers.w (m * p ^ k) ≡ WolstenholmeConversePrimePowers.w m [MOD p ^ 3]",
+      "statement_sha256": "34a435311204bda82123072774606608ef4abf6179cf32805c10456df2bb77d9"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq",
+      "statement": "∀ (m : ℕ) {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (m * 3 ^ k) ≡ WolstenholmeConversePrimePowers.w (3 * m) [MOD 243]",
+      "statement_sha256": "d1dc37e404e406e87e96d607d9c5ac261edd336f46c5c775127997433aa6e3cd"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine",
+      "statement": "∀ (m k : ℕ), WolstenholmeConversePrimePowers.w (m * 3 ^ k) ≡ WolstenholmeConversePrimePowers.w m [MOD 9]",
+      "statement_sha256": "2923679a6b755cc0b0452b38c7f3c26e83dec9bec0ee33e272fb8e6aae1b3888"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_nine",
+      "statement": "WolstenholmeConversePrimePowers.w 9 = 24310",
+      "statement_sha256": "9ab18a5d490d17513daae3bf0d348823c367a5ec51de96406ba62e97ccfd26d1"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_pow_modEq_six",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → ∀ {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (p ^ k) ≡ WolstenholmeConversePrimePowers.w p [MOD p ^ 6]",
+      "statement_sha256": "269b259579fc6fbafca2d259d6808712a68654df947fae6ca187d869fa31f314"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_three_pow_modEq",
+      "statement": "∀ {k : ℕ}, 1 ≤ k → WolstenholmeConversePrimePowers.w (3 ^ k) ≡ 10 [MOD 243]",
+      "statement_sha256": "99ec4623542136fe261f7f2d33c61220317038d8c37d700b3abd9e17bb9e4323"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+      "statement": "∀ {m : ℕ}, 1 ≤ m → (Even m → WolstenholmeConversePrimePowers.w (2 * m) % 4 = WolstenholmeConversePrimePowers.w m % 4) ∧ (Odd m → (WolstenholmeConversePrimePowers.w (2 * m) + WolstenholmeConversePrimePowers.w m) % 4 = 0)",
+      "statement_sha256": "946870a4a8e6e400974b86eec3e8e6305cb88c75fde786af070f988f0801ee47"
+    },
+    {
+      "name": "WolstenholmeConversePrimePowers.wolstenholme",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → WolstenholmeConversePrimePowers.w p ≡ 1 [MOD p ^ 3]",
+      "statement_sha256": "4167ec17179c5294266dd2945d9792563058ae848d2690faec641a1f03fc9d5c"
+    }
+  ]
+}

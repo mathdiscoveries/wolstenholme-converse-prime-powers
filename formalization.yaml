@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Converse of Wolstenholme's Theorem: Prime-Power Reductions and All-Prime-Power Family Elimination for Cofactors 2 <= m <= 140"
+  description: "Let w(n) = C(2n - 1, n - 1), and let condition (C_r) be w(n) ≡ 1 (mod n^r). Wolstenholme's theorem (1862) establishes (C_3) for every prime p >= 5; the converse asks whether any composite satisfies (C_3), (C_2), or (C_1). This Lean 4 + Mathlib formalization proves Jacobsthal's congruence w(n) ≡ w(n/p) (mod p^(3a)) for prime p >= 5, its p = 3 analogue modulo 3^(3a - 1), the p = 2 doubling congruence modulo 4, prime-power reductions modulo p^6, prefilter exhaustiveness (oddness, radical congruence, Kummer/Lucas base-p digit conditions, and both search partitions) for composite (C_1) solutions, and an unconditional classification of every integer n having a prime factor p with cofactor n / p^(v_p(n)) in [2, 140]: via 647 kernel Pocklington certificates and Lucas checks, 27173 = 29 * 937 is the sole (C_1) solution, and none satisfies (C_2) or (C_3). For composite prime powers p^k (k >= 2, p < B), it proves (C_3) fails and (C_2) holds iff k = 2 and p in {16843, 2124679}, conditional on the search hypothesis below B. https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "11Y11"]
+
+sources:
+  - title: "Converse of Wolstenholme's Theorem: Prime-Power Reductions and All-Prime-Power Family Elimination for Cofactors 2 <= m <= 140"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers"
+    type: paper
+    location: "https://mathdiscoveries.org/results/wolstenholme-converse-prime-powers"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On certain properties of prime numbers"
+    authors:
+      - "Joseph Wolstenholme"
+    id: "Quart. J. Pure Appl. Math. 5 (1862), 35-39"
+    type: paper
+    location: "Quarterly Journal of Pure and Applied Mathematics 5 (1862), 35-39"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Classical theorem w(p) ≡ 1 (mod p^3) for every prime p >= 5; independently proved inside the Lean 4 kernel as wolstenholme via the elementary Lemma A proof."
+  - title: "On the converse of Wolstenholme's Theorem"
+    authors:
+      - "Richard J. McIntosh"
+    id: "doi:10.4064/aa-71-4-381-389"
+    type: paper
+    location: "Acta Arithmetica 71 (1995), no. 4, 381-389"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Formulates the converse conditions modulo n, n^2, and n^3 and states the prime-square equivalence modulo p^6 (p. 387), independently proved in the kernel as passesC_sq_three_iff."
+  - title: "Testing the converse of Wolstenholme's theorem"
+    authors:
+      - "Vilmar Trevisan"
+      - "Kenneth E. Weber"
+    id: "doi:10.21711/231766362001/rmc2116"
+    type: paper
+    location: "Matemática Contemporânea 21 (2001), 275-286"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Eliminates even integers (Theorem 1), powers of 3 (Theorem 2), and prime powers via congruence reductions; independently proved in the kernel by not_passesC_of_even, w_three_pow_modEq (modulo 243), not_passesC_three_pow, and w_pow_modEq_six (modulo p^6)."
+  - title: "Wolstenholme's theorem: Its generalizations and extensions in the last hundred and fifty years (1862-2012)"
+    authors:
+      - "Romeo Meštrović"
+    id: "https://arxiv.org/abs/1111.3057"
+    type: paper
+    location: "arXiv:1111.3057"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Surveys Jacobsthal's congruence (37), Ljunggren's congruence (36), and Sun-Davis Lemma 3.2; lemmaA, w_mul_pow_modEq_cube, and lemmaA_three independently prove the (2m, m) specialization, its mod p^3 iteration, and the sharper p = 3 step modulo 3^(3a - 1) in Lean."
+  - title: "Extending Babbage's (non-)primality tests"
+    authors:
+      - "Jonathan Sondow"
+    id: "https://arxiv.org/abs/1812.07650"
+    type: paper
+    location: "arXiv:1812.07650"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Proves Theorem 5 that even integers fail modulo n^2; independently proved in the kernel via w_mod_four_ne_one and not_passesC_of_even."
+  - title: "Wolstenholme and Vandiver primes"
+    authors:
+      - "Andrew R. Booker"
+      - "Shehzad Hathi"
+      - "Michael J. Mossinghoff"
+      - "Timothy S. Trudgian"
+    id: "doi:10.1007/s11139-021-00438-3"
+    type: paper
+    location: "The Ramanujan Journal 58 (2022), 913-941"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1.1 proves that 16843 and 2124679 are the only Wolstenholme primes below 10^11 (arXiv:2101.11157), supplying the external search input parameterized as the atomic Prop structure WolstenholmePrimesBelowHyp [16843, 2124679] B in corollary2."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (280 of 280 declarations audited in WolstenholmeConversePrimePowers/Verify.lean, 44 compared theorems, zero sorry, zero native_decide, standard axioms only). 43 of 44 compared theorems are proved unconditionally in the kernel — including w_two_mul_mod_four, prefilter_exhaustiveness (oddness, mod rad(n) congruence, base-p Kummer/Lucas no-carry digit characterization, and both search partitions), familyT2, and cofactor_le_140 for all p-free cofactors in [2, 140] via 647 kernel-checked Pocklington primality certificates and Lucas-congruence checks, plus both Wolstenholme prime certificates at 16843 and 2124679. The 44th theorem (corollary2) is parameterized over the single atomic search hypothesis WolstenholmePrimesBelowHyp [16843, 2124679] B (instantiated at B = 10^11 from Booker-Hathi-Mossinghoff-Trudgian 2022). The companion finding's empirical search execution on (1, 2 x 10^13] is verified by two independent C/Python programs outside Lean due to compute scale."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery, falsification, fidelity auditing, and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery, cross-model falsification and fidelity auditing, and pure-kernel Lean 4 + Mathlib formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Two items from the companion finding lie outside the Lean kernel due to compute scale (documented in WolstenholmeConversePrimePowers/BARRIERS.md): (1) corollary2 is parameterized over the single atomic external search hypothesis WolstenholmePrimesBelowHyp [16843, 2124679] B (at B = 10^11, Theorem 1.1 of Booker-Hathi-Mossinghoff-Trudgian 2022 over ~4 x 10^9 primes), while all prime-power reductions, p = 2 and p = 3 cases, and mod p^4 / not mod p^5 checks at 16843 and 2124679 are proved unconditionally in Lean; (2) the empirical range-search execution over (1, 2 x 10^13] (t3a) has no Lean statement because checking 2 x 10^13 composites exceeds kernel compute scale and is verified separately outside Lean (while the prefilter exhaustiveness theorem prefilter_exhaustiveness is proved unconditionally in Lean). All 43 remaining compared theorems — including w_two_mul_mod_four, prefilter_exhaustiveness, familyT2, cofactor_le_140, noLargeSqFactor_le_140, step5_le_140, familyT2pp, and familyT2ppp — are proved unconditionally in pure-kernel Lean 4 with zero external hypotheses."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via WolstenholmeConversePrimePowers/Verify.lean (280 of 280 declarations, zero sorry, zero native_decide, standard axioms only), 44-theorem Comparator kernel-Expr surface, and blind cross-family statement-fidelity auditing. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "WolstenholmeConversePrimePowers"
+  theorems:
+    - name: "lemmaA"
+      informal: "Lemma A (Jacobsthal's congruence at (2m, m)): w(n) ≡ w(n / p) (mod p^(3a)) for prime p >= 5, a >= 1, and p^a | n."
+    - name: "lemmaA_three"
+      informal: "Lemma A at p = 3: w(n) ≡ w(n / 3) (mod 3^(3a - 1)) for a >= 1 and 3^a | n."
+    - name: "not_w_nine_modEq_w_three"
+      informal: "Sharpness at p = 3: w(9) is not congruent to w(3) modulo 3^6."
+    - name: "not_w_four_modEq_w_two"
+      informal: "Sharpness at p = 2: w(4) is not congruent to w(2) modulo 2^6."
+    - name: "w_nine"
+      informal: "Explicit hand-case value w(9) = C(17, 8) = 24310."
+    - name: "wolstenholme"
+      informal: "Wolstenholme's theorem (1862): w(p) ≡ 1 (mod p^3) for every prime p >= 5."
+    - name: "w_pow_modEq_six"
+      informal: "Corollary 1 chain: w(p^k) ≡ w(p) (mod p^6) for every prime p >= 5 and k >= 1."
+    - name: "passesC_sq_two_iff"
+      informal: "Corollary 1(a): for prime p >= 5, p^2 satisfies (C_2) iff w(p) ≡ 1 (mod p^4) (p is a Wolstenholme prime)."
+    - name: "passesC_sq_three_iff"
+      informal: "Corollary 1(a): for prime p >= 5, p^2 satisfies (C_3) iff w(p) ≡ 1 (mod p^6)."
+    - name: "not_passesC_pow_of_not_modEq_six"
+      informal: "Corollary 1(b): if prime p >= 5 has w(p) not congruent to 1 (mod p^6), then p^k fails (C_r) for all k >= 3 and r >= 2."
+    - name: "passesC_pow_one"
+      informal: "Prime powers p^k with prime p >= 5 and 1 <= k <= 3 satisfy (C_1)."
+    - name: "w_two_mul_mod_four"
+      informal: "Doubling congruence modulo 4: for every m >= 1, w(2m) ≡ w(m) (mod 4) when m is even and w(2m) + w(m) ≡ 0 (mod 4) when m is odd."
+    - name: "w_mod_four_ne_one"
+      informal: "For every n >= 2, w(n) mod 4 != 1."
+    - name: "not_passesC_of_even"
+      informal: "No even integer n >= 2 satisfies (C_r) for any r >= 2."
+    - name: "not_passesC_one_two_pow_mul"
+      informal: "Every even non-power-of-two n = 2^j * o (odd o >= 3, j >= 1) fails (C_1)."
+    - name: "w_three_pow_modEq"
+      informal: "For every k >= 1, w(3^k) ≡ 10 (mod 243)."
+    - name: "not_passesC_three_pow"
+      informal: "For k >= 2 and k * r >= 3, 3^k fails (C_r)."
+    - name: "w_mul_three_pow_modEq_nine"
+      informal: "Lemma C3 (part 1): w(m * 3^k) ≡ w(m) (mod 9) for all natural numbers m and k."
+    - name: "w_mul_three_pow_modEq"
+      informal: "Lemma C3 (part 2): w(m * 3^k) ≡ w(3m) (mod 243) for all natural numbers m and k >= 1."
+    - name: "w_mul_pow_modEq_cube"
+      informal: "Lemma C (Ljunggren's congruence): w(m * p^k) ≡ w(m) (mod p^3) for every prime p >= 5 and all m, k."
+    - name: "not_w_mul_pow_modEq_cube_mul"
+      informal: "Sharpness of Lemma C: w(2 * 5^2) is not congruent to w(2) modulo 5^6."
+    - name: "lemmaB"
+      informal: "Lemma B (congruence): for prime p >= 5 and r <= 3, w(m * p) ≡ 1 (mod p^r) iff p^r | w(m) - 1."
+    - name: "lemmaB_bounds"
+      informal: "Lemma B (bounds): for prime p >= 5, 2 <= m < p, r >= 1, and p^r | w(m) - 1, we have 2m < p and p^r <= w(m) - 1."
+    - name: "lemmaB_prime"
+      informal: "Lemma B': for prime p >= 5, m < p, and k >= 2, if m * p^k satisfies (C_1), then p^2 | w(m) - 1 and 2m < p."
+    - name: "pow_min_dvd_of_passesC"
+      informal: "Family divisibility reduction: for prime p >= 5, if m * p^k satisfies (C_r), then p^(min(r * k, 3)) | w(m) - 1."
+    - name: "familyT2_C23_of_noSq"
+      informal: "Per-cofactor (C_2) and (C_3) elimination: if m >= 2 satisfies NoLargeSqFactor(m), then m * p^k fails (C_2) and (C_3) for all primes p > m and k >= 1."
+    - name: "familyT2prime_C1_of_noSq"
+      informal: "Per-cofactor T2' (C_1) elimination: if m >= 2 satisfies NoLargeSqFactor(m), then m * p^k fails (C_1) for all primes p > m and k >= 2."
+    - name: "noLargeSqFactor_of_le_twelve"
+      informal: "Small-cofactor kernel check: NoLargeSqFactor(m) holds for every 2 <= m <= 12."
+    - name: "familyT2_le_twelve"
+      informal: "T2 for 2 <= m <= 12: no n = m * p^k (prime p > m, k >= 1) satisfies (C_1), (C_2), or (C_3)."
+    - name: "familyT2pp"
+      informal: "Corollary T2'': for 2 <= m <= 140, prime 5 <= p < m with p not dividing m, and k >= 1, m * p^k fails (C_1)."
+    - name: "familyT2ppp"
+      informal: "Corollary T2''': for 2 <= m <= 140 with 3 not dividing m and k >= 1, m * 3^k fails (C_1)."
+    - name: "familyTwo"
+      informal: "Prime p = 2 Kummer branch: for odd m >= 3 and k >= 1, m * 2^k fails (C_1)."
+    - name: "passesC_27173"
+      informal: "Positive witness: 27173 = 29 * 937 satisfies (C_1)."
+    - name: "not_passesC_27173_two"
+      informal: "Refutation: 27173 fails (C_2)."
+    - name: "w_16843_modEq_one_pow_four"
+      informal: "Kernel certificate: 16843 is a Wolstenholme prime (w(16843) ≡ 1 (mod 16843^4))."
+    - name: "not_w_16843_modEq_one_pow_five"
+      informal: "Kernel certificate: w(16843) is not congruent to 1 modulo 16843^5."
+    - name: "w_2124679_modEq_one_pow_four"
+      informal: "Kernel certificate: 2124679 is a Wolstenholme prime (w(2124679) ≡ 1 (mod 2124679^4))."
+    - name: "not_w_2124679_modEq_one_pow_five"
+      informal: "Kernel certificate: w(2124679) is not congruent to 1 modulo 2124679^5."
+    - name: "noLargeSqFactor_le_140"
+      informal: "T2 first finite input: for every 2 <= m <= 140, no prime p > 2m has p^2 | w(m) - 1 (certified via 647 kernel Pocklington certificates)."
+    - name: "step5_le_140"
+      informal: "T2 second finite input (step 5): for 2 <= m <= 140 and prime p > 2m with p | w(m) - 1 and w(m * p) ≡ 1 (mod m), necessarily (m, p) = (29, 937)."
+    - name: "familyT2"
+      informal: "Combined T2 and T2': for 2 <= m <= 140, every prime p > m, and every k >= 1, m * p^k satisfies (C_1) iff m * p^k = 27173, and fails (C_2) and (C_3)."
+    - name: "cofactor_le_140"
+      informal: "Unified all-prime classification: for every n with a prime factor p whose p-free cofactor n / p^(v_p(n)) lies in [2, 140], n satisfies (C_1) iff n = 27173, and fails (C_2) and (C_3)."
+    - name: "prefilter_exhaustiveness"
+      informal: "Prefilter exhaustiveness (Lemma 44): every composite solution n >= 2 to (C_1) is odd, satisfies w(n) ≡ 1 (mod rad(n)), obeys the base-p Kummer/Lucas no-carry digit condition at every prime p | n, and lies in both search partitions (largest-prime Route 1 with Branch L 2m < p and w(m) ≡ 1 (mod p) or Branch S p^2 <= n; smallest-prime Route 2 with q^2 <= n, q-rough m', and q^3 <= n or m' prime)."
+    - name: "corollary2"
+      informal: "Corollary 2: given WolstenholmePrimesBelowHyp [16843, 2124679] B, every composite prime power p^k (p < B, k >= 2) fails (C_3), and satisfies (C_2) iff k = 2 and p in {16843, 2124679}."

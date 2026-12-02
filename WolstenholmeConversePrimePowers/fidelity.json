@@ -1,0 +1,601 @@
+{
+  "schema_version": 2,
+  "target": "WolstenholmeConversePrimePowers",
+  "sources_sha256": "ca8f1c93997a0cc8632faf62a943e89fcdf9666f6a4c75cf0573e5e25b11b34e",
+  "packet_sha256": "b1162eb59b579b8dd7c3aa680d2a337a4f92953dd58920c9aea5f55051a790ee",
+  "first_reading_sha256": "cfa07dcc9c84479638b1cb22f809495b37dab56fed35f26587364ed40cae1464",
+  "spec_author": {
+    "model": "antigravity-gemini",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "harness": "agy",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "cfa07dcc9c84479638b1cb22f809495b37dab56fed35f26587364ed40cae1464"
+    }
+  ],
+  "scope": "44 compared Lean theorems of WolstenholmeConversePrimePowers (Challenge.lean order C01-C44): 43 unconditional (Lemma A and its p = 3 analogue with sharpness witnesses; Wolstenholme's theorem and the Corollary 1 prime-power reductions modulo p^6; the p = 2 doubling congruence w_two_mul_mod_four and the p = 2, 3 eliminations; Lemmas B, B', C and C3; the per-cofactor reductions; the kernel-certified families T2, T2', T2'', T2''' and cofactor_le_140 for p-free cofactors in [2, 140]; the witnesses 27173 and the Wolstenholme-prime residues at 16843 and 2124679; prefilter_exhaustiveness) and 1 conditional (corollary2 on the atomic hypothesis WolstenholmePrimesBelowHyp [16843, 2124679] B, instantiated at B = 10^11 by Booker-Hathi-Mossinghoff-Trudgian 2022). One documented external compute barrier E1: the Proposition 45 empirical search on (1, 2 x 10^13], which has no Lean statement.",
+  "external_hypotheses": [
+    {
+      "name": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp",
+      "declaration": "WolstenholmeConversePrimePowers.WolstenholmePrimesBelowHyp",
+      "class": "external_compute_scale",
+      "citation": "Booker, Hathi, Mossinghoff, and Trudgian, Ramanujan J. 58 (2022), Theorem 1.1 (Wolstenholme primes < 10^11 are 16843 and 2124679)",
+      "atomic": true,
+      "used_by": [
+        "WolstenholmeConversePrimePowers.corollary2"
+      ],
+      "barrier": "Verifying w(p) mod p^4 across all ~4 x 10^9 primes p < 10^11 exceeds Lean kernel compute scale (a single prime residue computation at p = 2124679 already peaks near 19 GiB of memory in the kernel).",
+      "notes": "Audited against Challenge.lean, backtranslation.json, Sanity.lean and BARRIERS.md: a Prop structure with exactly one field mem_of_modEq : forall p, p.Prime -> 5 <= p -> p < B -> w p == 1 [MOD p^4] -> p in S. It is the bare search statement of the citation (w(p) == 1 mod p^4 is C(2p,p) == 2 mod p^4, the Wolstenholme-prime condition, since p is odd), one-directional, and smuggles no proof step: Lemma A, the p^6 chain, the p = 2, 3 cases and the p^4/p^5 residues at 16843 and 2124679 are separate kernel theorems (C07, C14, C17, C35-C38). Calibrated positively (Sanity.wolstenholmePrimesBelowHyp_17: no 5 <= p < 17 has w p == 1 mod p^4, recomputed) and negatively (Sanity.not_wolstenholmePrimesBelowHyp_nil_16844, from C35). corollary2 is bound to the 6-binder cited witness Sanity.corollary2_cited_nonvacuous; the 7-binder Sanity.corollary2_nonvacuous also exists."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "informal_statement": "For every prime $p \\ge 5$, integer $a \\ge 1$, and $n \\in \\mathbb{N}$ with $p^a \\mid n$, Jacobsthal's congruence at $(2m, m)$ holds: $w(n) \\equiv w(n / p) \\pmod{p^{3a}}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.lemmaA",
+      "lean_statement_sha256": "e4404e4accf59523796095c671cd89595d95b4be302108e8482c2b10e53a63a8",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.lemmaA_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p a n}, p.Prime -> 5 <= p -> 1 <= a -> p^a | n -> w n == w (n / p) [MOD p^(3*a)]. Blind rendering reproduces every binder and notes n / p is exact (p | n) and n = 0 is a trivial instance. claims.md C01 states the same quantifiers (prime p >= 5, a >= 1, n in N, p^a | n) and modulus p^(3a). Mathematically this is Jacobsthal's C(2pN,pN) = C(2N,N) mod p^(3+3v_p(N)) halved (p odd), with v_p(N) >= a-1. Spot-checked for p in {5,7,11,13}, n < 2600."
+    },
+    {
+      "claim_id": "C02",
+      "is_main": false,
+      "informal_statement": "For every integer $a \\ge 1$ and $n \\in \\mathbb{N}$ with $3^a \\mid n$, the $p = 3$ analogue of Lemma A holds: $w(n) \\equiv w(n / 3) \\pmod{3^{3a - 1}}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "lean_statement_sha256": "840795b4203ea3e17bdfee5313c01cc50e72493ddb765eefba058e8710b0bd62",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.lemmaA_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {a n}, 1 <= a -> 3^a | n -> w n == w (n / 3) [MOD 3^(3*a - 1)]. Nat subtraction 3a - 1 >= 2 under 1 <= a (no truncation); n / 3 exact. Blind rendering identical; claims.md C02 identical (a >= 1, 3^a | n, modulus 3^(3a-1)). Spot-checked for all 3^a | n < 2600; tight at n = 9 (C03)."
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "informal_statement": "Sharpness of Lemma A at $p = 3$: $w(9) \\not\\equiv w(3) \\pmod{3^6}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_w_nine_modEq_w_three",
+      "lean_statement_sha256": "bcdbed3186c1b27f205486b819439ddda280af8d6cdaacee5d9dff9d14ddf9e6",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not (w 9 == w 3 [MOD 3^6]). Blind rendering: w 9 = 24310, w 3 = 10, difference 24300 = 2^2 3^5 5^2, so not divisible by 729. claims.md C03 identical. Recomputed: 24300 mod 729 != 0 and 24300 mod 243 = 0."
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "informal_statement": "Sharpness of Lemma A at $p = 2$: $w(4) \\not\\equiv w(2) \\pmod{2^6}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_w_four_modEq_w_two",
+      "lean_statement_sha256": "74bec559f7ffb04a1228fcacc81d6f16c6a85a7b624790dc0f8c57e2fef5f9ae",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not (w 4 == w 2 [MOD 2^6]). Blind rendering: 35 - 3 = 32 not divisible by 64. claims.md C04 identical. Recomputed."
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "informal_statement": "Exact hand-case evaluation $w(9) = 24310$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_nine",
+      "lean_statement_sha256": "9ab18a5d490d17513daae3bf0d348823c367a5ec51de96406ba62e97ccfd26d1",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: w 9 = 24310 (= C(17,8)). Blind rendering and claims.md C05 identical. Recomputed."
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "informal_statement": "Wolstenholme's theorem (1862): for every prime $p \\ge 5$, $w(p) \\equiv 1 \\pmod{p^3}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.wolstenholme",
+      "lean_statement_sha256": "4167ec17179c5294266dd2945d9792563058ae848d2690faec641a1f03fc9d5c",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.wolstenholme_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p}, p.Prime -> 5 <= p -> w p == 1 [MOD p^3]. Blind rendering and claims.md C06 identical (Wolstenholme 1862, p >= 5). Note it is lemmaA at n = p, a = 1 (w 1 = 1). Spot-checked p <= 23 and every prime below 30000 inside the enumeration."
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "informal_statement": "Corollary 1 stabilization modulo $p^6$: for every prime $p \\ge 5$ and integer $k \\ge 1$, $w(p^k) \\equiv w(p) \\pmod{p^6}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_pow_modEq_six",
+      "lean_statement_sha256": "269b259579fc6fbafca2d259d6808712a68654df947fae6ca187d869fa31f314",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_pow_modEq_six_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p}, p.Prime -> 5 <= p -> forall {k}, 1 <= k -> w (p^k) == w p [MOD p^6]. Blind rendering and claims.md C07 identical (p >= 5 prime, k >= 1). k = 1 is reflexive; k >= 2 chains lemmaA with moduli p^(3j) >= p^6."
+    },
+    {
+      "claim_id": "C08",
+      "is_main": false,
+      "informal_statement": "Corollary 1(a) for $(C_2)$: for every prime $p \\ge 5$, $p^2$ satisfies $(C_2)$ if and only if $w(p) \\equiv 1 \\pmod{p^4}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.passesC_sq_two_iff",
+      "lean_statement_sha256": "071e8596213b41a57fd48ef91dd26ac818e05c15a3c7650fa72add2690fa82e6",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.passesC_sq_two_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: p.Prime -> 5 <= p -> (PassesC (p^2) 2 <-> w p == 1 [MOD p^4]). PassesC (p^2) 2 is w(p^2) == 1 mod p^4. Blind rendering and claims.md C08 identical. Follows from C07 reduced mod p^4."
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "informal_statement": "Corollary 1(a) for $(C_3)$: for every prime $p \\ge 5$, $p^2$ satisfies $(C_3)$ if and only if $w(p) \\equiv 1 \\pmod{p^6}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.passesC_sq_three_iff",
+      "lean_statement_sha256": "5aeede947b330bad6584a5f0d845b42f41b0c01f45d2550f1893e60b2c7f818a",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.passesC_sq_three_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: p.Prime -> 5 <= p -> (PassesC (p^2) 3 <-> w p == 1 [MOD p^6]). Blind rendering and claims.md C09 identical. Follows from C07 at modulus p^6."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "Corollary 1(b): for every prime $p \\ge 5$, $k \\ge 3$, and $r \\ge 2$, if $w(p) \\not\\equiv 1 \\pmod{p^6}$, then $p^k$ fails $(C_r)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_passesC_pow_of_not_modEq_six",
+      "lean_statement_sha256": "b5b58b6525c1930cf05c0dc553bc5e68b21ae31e988a96f721e97aa65f4d2958",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.not_passesC_pow_of_not_modEq_six_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p k r}, p.Prime -> 5 <= p -> 3 <= k -> 2 <= r -> not (w p == 1 [MOD p^6]) -> not PassesC (p^k) r. Blind rendering keeps the mod-p^6 non-congruence as a hypothesis, matching claims.md C10 (p >= 5, k >= 3, r >= 2). kr >= 6 so (C_r) at p^k forces w p == 1 mod p^6 via C07."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "For every prime $p \\ge 5$ and $1 \\le k \\le 3$, the prime power $p^k$ satisfies $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.passesC_pow_one",
+      "lean_statement_sha256": "337e36484602eee99ffcac1896ff2545f97c0456ff1d428d55c03cdf558144c6",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.passesC_pow_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p k}, p.Prime -> 5 <= p -> 1 <= k -> k <= 3 -> PassesC (p^k) 1. Blind rendering and claims.md C11 identical (both bounds on k kept). Follows from C06 + C07 since p^k | p^3. Enumeration to 30000 confirms all p^2, p^3 (p >= 5) pass (C_1)."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "Doubling congruence modulo $4$ (Lemma 14): for every integer $m \\ge 1$, if $m$ is even then $w(2m) \\bmod 4 = w(m) \\bmod 4$, and if $m$ is odd then $(w(2m) + w(m)) \\bmod 4 = 0$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+      "lean_statement_sha256": "946870a4a8e6e400974b86eec3e8e6305cb88c75fde786af070f988f0801ee47",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_two_mul_mod_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m}, 1 <= m -> (Even m -> w (2*m) % 4 = w m % 4) /\\ (Odd m -> (w (2*m) + w m) % 4 = 0). Blind rendering reproduces the exact parity split, the Nat remainder and the 1 <= m guard. claims.md C12 is word-for-word the same split. On N the two conjuncts are exactly w(2m) == (-1)^m w(m) (mod 4) (Nat % 4 with positive modulus 4 is the residue; a % 4 = b % 4 <-> 4 | a - b in Z; (a + b) % 4 = 0 <-> a == -b mod 4). Recomputed (m, w(2m)%4, w(m)%4) for m = 1..12 and both forms for m = 1..1500. The guard 1 <= m is harmless (m = 0 would also hold, w 0 = 1, even branch), so it only narrows to the claimed domain."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Parity barrier modulo $4$: for every integer $n \\ge 2$, $w(n) \\bmod 4 \\ne 1$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+      "lean_statement_sha256": "2c51b845281b5773e0bfffe585eb5cc692d26bf18fc0beb2e301f5e081b2755f",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_mod_four_ne_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {n}, 2 <= n -> w n % 4 != 1. Blind rendering and claims.md C13 identical; n = 1 (w 1 = 1) correctly excluded by the guard. Recomputed n = 2..3000."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For every even integer $n \\ge 2$ ($2 \\mid n$) and every $r \\ge 2$, $n$ fails $(C_r)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_passesC_of_even",
+      "lean_statement_sha256": "f51a23c74baa8a2c348aab5a5349b223c8046dc64e75332b59e1ddb01683c4d4",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.not_passesC_of_even_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {n r}, 2 | n -> 2 <= n -> 2 <= r -> not PassesC n r. Blind rendering and claims.md C14 identical (even n >= 2, r >= 2). Follows from C13 since 4 | n^r."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "For every odd integer $o \\ge 3$ and $j \\ge 1$, the even non-power-of-two $2^j o$ fails $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_passesC_one_two_pow_mul",
+      "lean_statement_sha256": "f051eebc0e78854a1f1ad9173f6a440ecaf40644b8c0dbe5d72568a95d886f4b",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.not_passesC_one_two_pow_mul_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {o j}, Odd o -> 3 <= o -> 1 <= j -> not PassesC (2^j * o) 1. Blind rendering and claims.md C15 identical (odd o >= 3, j >= 1). Equivalent up to commutativity to C32."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "Exact $3$-adic stabilization: for every integer $k \\ge 1$, $w(3^k) \\equiv 10 \\pmod{243}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_three_pow_modEq",
+      "lean_statement_sha256": "99ec4623542136fe261f7f2d33c61220317038d8c37d700b3abd9e17bb9e4323",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_three_pow_modEq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {k}, 1 <= k -> w (3^k) == 10 [MOD 243]. Blind rendering and claims.md C16 identical. Recomputed k = 1..7."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "For all integers $k \\ge 2$ and $r \\in \\mathbb{N}$ with $k r \\ge 3$, $3^k$ fails $(C_r)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_passesC_three_pow",
+      "lean_statement_sha256": "77ca5a0d6b5920ab85d51be09351438364ea99261ffd445b6d99b28d022d983a",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.not_passesC_three_pow_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {k r}, 2 <= k -> 3 <= k * r -> not PassesC (3^k) r. Blind rendering and claims.md C17 identical (k >= 2, r in N, kr >= 3). Mathematically follows from C16 (w(3^k) - 1 == 9 mod 27). The k >= 2 guard is a hypothesis the claim also states, so no drift."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "Lemma C3 modulo $9$: for all $m, k \\in \\mathbb{N}$, $w(m \\cdot 3^k) \\equiv w(m) \\pmod{9}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq_nine",
+      "lean_statement_sha256": "2923679a6b755cc0b0452b38c7f3c26e83dec9bec0ee33e272fb8e6aae1b3888",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nine_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall (m k : N), w (m * 3^k) == w m [MOD 9]. Fully unrestricted m, k in both the blind rendering and claims.md C18. Recomputed m < 120, m 3^k <= 4000."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "Lemma C3 modulo $243$: for all $m \\in \\mathbb{N}$ and $k \\ge 1$, $w(m \\cdot 3^k) \\equiv w(3m) \\pmod{243}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_mul_three_pow_modEq",
+      "lean_statement_sha256": "d1dc37e404e406e87e96d607d9c5ac261edd336f46c5c775127997433aa6e3cd",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_mul_three_pow_modEq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall (m : N) {k}, 1 <= k -> w (m * 3^k) == w (3 * m) [MOD 243]. Blind rendering and claims.md C19 identical (m in N, k >= 1). Recomputed."
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "Lemma C: for every prime $p \\ge 5$ and all $m, k \\in \\mathbb{N}$, $w(m \\cdot p^k) \\equiv w(m) \\pmod{p^3}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_mul_pow_modEq_cube",
+      "lean_statement_sha256": "34a435311204bda82123072774606608ef4abf6179cf32805c10456df2bb77d9",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.w_mul_pow_modEq_cube_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p}, p.Prime -> 5 <= p -> forall (m k : N), w (m * p^k) == w m [MOD p^3]. Blind rendering (m, k unrestricted) and claims.md C20 identical. Recomputed p in {5,7,11}."
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "Sharpness of Lemma C's modulus: $w(2 \\cdot 5^2) \\not\\equiv w(2) \\pmod{5^{3 \\cdot 2}}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_w_mul_pow_modEq_cube_mul",
+      "lean_statement_sha256": "b9b3b622aee75de958d077afef8fb794edc2ee919fa81f550bf636d6b25e8c01",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not (w (2 * 5^2) == w 2 [MOD 5^(3*2)]). Blind rendering: w 50 not == 3 mod 15625. claims.md C21 identical. Recomputed w(50) mod 5^6 != 3 while w(50) == 3 mod 5^3."
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "Lemma B (congruence): for every prime $p \\ge 5$, $m \\in \\mathbb{N}$, and $r \\le 3$, $w(mp) \\equiv 1 \\pmod{p^r}$ if and only if $p^r \\mid w(m) - 1$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.lemmaB",
+      "lean_statement_sha256": "b60a29eb98f568f333386338834970311665ed31042e3857178cab89ee093d72",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.lemmaB_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p m r}, p.Prime -> 5 <= p -> r <= 3 -> (w (m * p) == 1 [MOD p^r] <-> p^r | w m - 1). Nat w m - 1 is exact because w m >= 1 for all m. Blind rendering and claims.md C22 identical (m in N, r <= 3). Recomputed primes 5 <= p < 200, m < 60."
+    },
+    {
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "Lemma B (bounds): for every prime $p \\ge 5$, $2 \\le m < p$, and $r \\ge 1$, if $p^r \\mid w(m) - 1$ then $2m < p$ and $p^r \\le w(m) - 1$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+      "lean_statement_sha256": "3f9c80edc5fee4f021769d23dc2afabdea00bfd91e330bafb73a66282d7d560a",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.lemmaB_bounds_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p m r}, p.Prime -> 5 <= p -> 2 <= m -> m < p -> 1 <= r -> p^r | w m - 1 -> 2*m < p /\\ p^r <= w m - 1. Blind rendering and claims.md C23 identical. w m - 1 >= 2 for m >= 2 so the size bound is meaningful; 2m < p because any prime m < p <= 2m-1 divides w(m)."
+    },
+    {
+      "claim_id": "C24",
+      "is_main": true,
+      "informal_statement": "Lemma B$'$: for every prime $p \\ge 5$, $m \\in \\mathbb{N}$ with $m < p$, and $k \\ge 2$, if $m p^k$ satisfies $(C_1)$ then $p^2 \\mid w(m) - 1$ and $2m < p$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.lemmaB_prime",
+      "lean_statement_sha256": "bc00b83f5f7e3b7aad03010832dec0c4a2ed06e7a0d60ff16b4f8990e5a654d6",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.lemmaB_prime_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p m k}, p.Prime -> 5 <= p -> m < p -> 2 <= k -> PassesC (m * p^k) 1 -> p^2 | w m - 1 /\\ 2*m < p. Blind rendering and claims.md C24 identical (m in N with m < p, k >= 2). m in {0,1} are trivial instances, not vacuity."
+    },
+    {
+      "claim_id": "C25",
+      "is_main": false,
+      "informal_statement": "Family divisibility reduction: for every prime $p \\ge 5$ and all $m, k, r \\in \\mathbb{N}$, if $m p^k$ satisfies $(C_r)$ then $p^{\\min(rk, 3)} \\mid w(m) - 1$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+      "lean_statement_sha256": "7fe6c7a78e2cd011342ff40eac7caff0c96e6788b519cab110840018717c0746",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.pow_min_dvd_of_passesC_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {p m k r}, p.Prime -> 5 <= p -> PassesC (m * p^k) r -> p^(min (r*k) 3) | w m - 1. Blind rendering and claims.md C25 identical (m, k, r in N unrestricted)."
+    },
+    {
+      "claim_id": "C26",
+      "is_main": false,
+      "informal_statement": "Per-cofactor $(C_2)$ and $(C_3)$ elimination: if $m \\ge 2$ satisfies `NoLargeSqFactor m`, then for every prime $p > m$ and $k \\ge 1$, $m p^k$ fails both $(C_2)$ and $(C_3)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2_C23_of_noSq",
+      "lean_statement_sha256": "a3e9af33086e1e117ddfe7f91d9b010d3c0c241754a771007e35efec9ff45664",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2_C23_of_noSq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m}, 2 <= m -> NoLargeSqFactor m -> forall {p k}, p.Prime -> m < p -> 1 <= k -> not PassesC (m*p^k) 2 /\\ not PassesC (m*p^k) 3. Blind rendering keeps NoLargeSqFactor m as a hypothesis with no upper bound on m, matching claims.md C26. p = 3 (only m = 2) is the even case covered by C14."
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "informal_statement": "Per-cofactor T2$'$ $(C_1)$ elimination: if $m \\ge 2$ satisfies `NoLargeSqFactor m`, then for every prime $p > m$ and $k \\ge 2$, $m p^k$ fails $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2prime_C1_of_noSq",
+      "lean_statement_sha256": "624b669bb32f136fa55f6a2cbd0381473a0c929e9bd2d52ed09fd0587c29c888",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2prime_C1_of_noSq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: same binders as C26 with 2 <= k, conclusion not PassesC (m * p^k) 1. Blind rendering flags k >= 2; claims.md C27 identical."
+    },
+    {
+      "claim_id": "C28",
+      "is_main": false,
+      "informal_statement": "Warm-up cofactor range: every $m$ with $2 \\le m \\le 12$ satisfies `NoLargeSqFactor m`.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.noLargeSqFactor_of_le_twelve",
+      "lean_statement_sha256": "65401eff95e4e59dd8384fd8cdebdcc504a1915dd1b27419f30fcb7f7828cbdc",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_of_le_twelve_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m}, 2 <= m -> m <= 12 -> NoLargeSqFactor m. Blind rendering and claims.md C28 identical. Recomputed by exact factorization of w(m) - 1 for 2 <= m <= 12."
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "informal_statement": "Family elimination for $2 \\le m \\le 12$: for every $2 \\le m \\le 12$, prime $p > m$, and $k \\ge 1$, $m p^k$ fails $(C_1)$, $(C_2)$, and $(C_3)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2_le_twelve",
+      "lean_statement_sha256": "da93b28f5967c4f2758e65a4deeedb4a66c145b798595aef5d2150b905cd9a70",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2_le_twelve_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m p k}, 2 <= m -> m <= 12 -> p.Prime -> m < p -> 1 <= k -> not (C_1) /\\ not (C_2) /\\ not (C_3) at m * p^k. Blind rendering and claims.md C29 identical; includes k = 1 and (C_1). Consistent with the n <= 30000 enumeration."
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "informal_statement": "Corollary T2$''$: for every $2 \\le m \\le 140$, prime $5 \\le p < m$ with $p \\nmid m$, and $k \\ge 1$, $m p^k$ fails $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2pp",
+      "lean_statement_sha256": "15d7bd553a22240227a349d5923a54e70c8e35049977d8be2e80e437dda5ed3d",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2pp_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m p k}, 2 <= m -> m <= 140 -> p.Prime -> 5 <= p -> p < m -> not p | m -> 1 <= k -> not PassesC (m * p^k) 1. Blind rendering and claims.md C30 identical (only r = 1). Necessary condition p | w(m) - 1 (Lemma C) checked; every resulting n <= 60000 fails (C_1) directly."
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "informal_statement": "Corollary T2$'''$: for every $2 \\le m \\le 140$ with $3 \\nmid m$ and $k \\ge 1$, $m \\cdot 3^k$ fails $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2ppp",
+      "lean_statement_sha256": "78c2dea058a924144d4cb1c347d60b8bfea7b76c5e3b2d3742a91ab6563ae2fc",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2ppp_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m k}, 2 <= m -> m <= 140 -> not 3 | m -> 1 <= k -> not PassesC (m * 3^k) 1. Blind rendering and claims.md C31 identical; no ordering between m and 3 required (m = 2 allowed). Recomputed for m 3^k <= 12000."
+    },
+    {
+      "claim_id": "C32",
+      "is_main": false,
+      "informal_statement": "Power-of-$2$ cofactor family: for every odd $m \\ge 3$ and $k \\ge 1$, $m \\cdot 2^k$ fails $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyTwo",
+      "lean_statement_sha256": "2f2ce4f1634c61e7baf0ef0cbcabb276b3febd2dceb9e9778da493a66d6c7257",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyTwo_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m k}, 3 <= m -> Odd m -> 1 <= k -> not PassesC (m * 2^k) 1. Blind rendering and claims.md C32 identical (powers of 2, m = 1, not covered and not claimed)."
+    },
+    {
+      "claim_id": "C33",
+      "is_main": false,
+      "informal_statement": "Positive composite witness: $27173$ ($= 29 \\cdot 937$) satisfies $(C_1)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.passesC_27173",
+      "lean_statement_sha256": "adde5d5bfa848694061b4333c2140eb003bd22f84510ca23553e2e11ff56791f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: PassesC 27173 1. Blind rendering and claims.md C33 identical; 27173 = 29 * 937 composite. Recomputed w(27173) mod 27173 = 1."
+    },
+    {
+      "claim_id": "C34",
+      "is_main": false,
+      "informal_statement": "Composite refutation at $(C_2)$: $27173$ fails $(C_2)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_passesC_27173_two",
+      "lean_statement_sha256": "8dd19006b09e42947a3b460d06d5a6a2a18dfa17f502ec6ff62b9a52cb32ace6",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not PassesC 27173 2. Blind rendering and claims.md C34 identical. Recomputed w(27173) mod 27173^2 != 1."
+    },
+    {
+      "claim_id": "C35",
+      "is_main": false,
+      "informal_statement": "Wolstenholme prime certificate at $16843$: $w(16843) \\equiv 1 \\pmod{16843^4}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_16843_modEq_one_pow_four",
+      "lean_statement_sha256": "206ee4fa4a21f86211ad4d24692cac8dacd42786f1feb4ab6aa8a09a7d39553d",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: w 16843 == 1 [MOD 16843^4]. Blind rendering and claims.md C35 identical. Recomputed (direct binomial and product formula)."
+    },
+    {
+      "claim_id": "C36",
+      "is_main": false,
+      "informal_statement": "Fifth-power non-congruence at $16843$: $w(16843) \\not\\equiv 1 \\pmod{16843^5}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_w_16843_modEq_one_pow_five",
+      "lean_statement_sha256": "d6dea27294a7d3c64bcac004a72f573f07eed7ba690977dfe2321a4d9b46d71a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not (w 16843 == 1 [MOD 16843^5]). Blind rendering and claims.md C36 identical. Recomputed."
+    },
+    {
+      "claim_id": "C37",
+      "is_main": false,
+      "informal_statement": "Wolstenholme prime certificate at $2124679$: $w(2124679) \\equiv 1 \\pmod{2124679^4}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.w_2124679_modEq_one_pow_four",
+      "lean_statement_sha256": "20b8ac61f936ed26d14f405bed7f45f0b3bd706c5e173b8d500e3bb8e8119a4c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: w 2124679 == 1 [MOD 2124679^4]. Blind rendering and claims.md C37 identical. Recomputed via w(p) = prod_{j<p} (p+j)/j mod p^5."
+    },
+    {
+      "claim_id": "C38",
+      "is_main": false,
+      "informal_statement": "Fifth-power non-congruence at $2124679$: $w(2124679) \\not\\equiv 1 \\pmod{2124679^5}$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.not_w_2124679_modEq_one_pow_five",
+      "lean_statement_sha256": "11831d01d9b52ac148ef4f983eca015465097fcb6cafdbf36a7cede4c93b66fa",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Closed term: not (w 2124679 == 1 [MOD 2124679^5]). Blind rendering and claims.md C38 identical. Recomputed."
+    },
+    {
+      "claim_id": "C39",
+      "is_main": true,
+      "informal_statement": "T2 first finite input: for every $2 \\le m \\le 140$, `NoLargeSqFactor m` holds (certified inside Lean via 647 Pocklington primality certificates and trial division below $2^{20}$).",
+      "lean_theorem": "WolstenholmeConversePrimePowers.noLargeSqFactor_le_140",
+      "lean_statement_sha256": "0b2c8ec600b7cfeae2f0c859c7d1957ef82518ae8e818cda0d66415f165efd63",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.noLargeSqFactor_le_140_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m}, 2 <= m -> m <= 140 -> NoLargeSqFactor m. Blind rendering and claims.md C39 identical; the parenthetical about 647 Pocklington certificates is proof-method prose, not part of the statement. Partial independent check: no prime 2m < p < 2*10^5 has p^2 | w(m) - 1."
+    },
+    {
+      "claim_id": "C40",
+      "is_main": true,
+      "informal_statement": "T2 second finite input (step 5): for $2 \\le m \\le 140$ and prime $p > 2m$ with $p \\mid w(m) - 1$ and $w(mp) \\equiv 1 \\pmod{m}$, necessarily $m = 29$ and $p = 937$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.step5_le_140",
+      "lean_statement_sha256": "747683eac9b1f259582b5bb688d816a552ef6a631135790169e963148a0a5cbd",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.step5_le_140_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m p}, 2 <= m -> m <= 140 -> p.Prime -> 2*m < p -> p | w m - 1 -> w (m * p) == 1 [MOD m] -> m = 29 /\\ p = 937. Blind rendering and claims.md C40 identical. Partial independent check over prime divisors p < 2*10^5: only (29, 937) survives."
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "informal_statement": "Combined T2 and T2$'$ classification: for every $2 \\le m \\le 140$, prime $p > m$, and $k \\ge 1$, $m p^k$ satisfies $(C_1)$ if and only if $m p^k = 27173$, and fails both $(C_2)$ and $(C_3)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.familyT2",
+      "lean_statement_sha256": "26f4dba4028c710d13845c76953326a28cddd9eac3adc9d1ba56576ec60b1347",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.familyT2_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {m p k}, 2 <= m -> m <= 140 -> p.Prime -> m < p -> 1 <= k -> (PassesC (m*p^k) 1 <-> m*p^k = 27173) /\\ not PassesC (m*p^k) 2 /\\ not PassesC (m*p^k) 3. Blind rendering and claims.md C41 identical (iff for (C_1), negations for (C_2), (C_3))."
+    },
+    {
+      "claim_id": "C42",
+      "is_main": true,
+      "informal_statement": "Unified all-prime cofactor classification for $2 \\le m \\le 140$: for every $n \\in \\mathbb{N}$ with a prime factor $p \\mid n$ whose $p$-free cofactor $m = n / p^{v_p(n)}$ satisfies $2 \\le m \\le 140$, $n$ satisfies $(C_1)$ if and only if $n = 27173$, and fails both $(C_2)$ and $(C_3)$.",
+      "lean_theorem": "WolstenholmeConversePrimePowers.cofactor_le_140",
+      "lean_statement_sha256": "af22bf4b9ed3d17d833ddc82c1d1e0ee4446bf7ef67ecd0c55265c2cc5d8c191",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.cofactor_le_140_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {n p}, p.Prime -> p | n -> 2 <= n / p^(n.factorization p) -> n / p^(n.factorization p) <= 140 -> (PassesC n 1 <-> n = 27173) /\\ not PassesC n 2 /\\ not PassesC n 3. n / p^(v_p n) is exact (p^(v_p n) | n, nonzero divisor), so it is the p-free cofactor; n = 0 is excluded (cofactor 0). Blind rendering notes p may be 2, 3 or smaller than m; claims.md C42 identical. Consistent with the n <= 30000 enumeration and with E1: 2001341 and 16024189487 have every p-free cofactor > 140."
+    },
+    {
+      "claim_id": "C43",
+      "is_main": true,
+      "informal_statement": "Prefilter exhaustiveness (Lemma 44): every composite integer $n \\ge 2$ satisfying $(C_1)$ is odd, satisfies $w(n) \\equiv 1 \\pmod{\\operatorname{rad}(n)}$, satisfies for every prime $p \\mid n$ the base-$p$ Kummer/Lucas no-carry digit condition ($\\forall d \\in \\operatorname{digits}_p(n),\\ 2d < p$ and $\\prod_{d \\in \\operatorname{digits}_p(n)} \\binom{2d}{d} \\equiv 2 \\pmod{p}$), lies in the largest-prime partition ($n = pm$ with prime $p \\ge 3$, odd $p$-smooth $m \\ge 3$, and either Branch L: $2m < p$ and $w(m) \\equiv 1 \\pmod{p}$, or Branch S: $p^2 \\le n$), and lies in the smallest-prime partition ($n = q m'$ with prime $q \\ge 3$, $q^2 \\le n$, odd $q$-rough $m' \\ge 3$, and either $q^3 \\le n$ or $m'$ prime).",
+      "lean_theorem": "WolstenholmeConversePrimePowers.prefilter_exhaustiveness",
+      "lean_statement_sha256": "7c6550cbd226bcbf74967b3ac035398f46b5cdf332dc5244b7767f6c9f165ca4",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.prefilter_exhaustiveness_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {n}, 2 <= n -> not n.Prime -> PassesC n 1 -> Odd n /\\ w n == 1 [MOD rad n] /\\ (forall p prime, p | n -> (forall d in digits p n, 2*d < p) /\\ prod C(2d,d) over digits p n == 2 [MOD p]) /\\ (exists p m, p.Prime /\\ 3 <= p /\\ Odd m /\\ 3 <= m /\\ n = p*m /\\ (forall r prime, r | m -> r <= p) /\\ ((2*m < p /\\ w m == 1 [MOD p]) \\/ p^2 <= n)) /\\ (exists q m', q.Prime /\\ 3 <= q /\\ Odd m' /\\ 3 <= m' /\\ n = q*m' /\\ q^2 <= n /\\ (forall r prime, r | m' -> q <= r) /\\ (q^3 <= n \\/ m'.Prime)). Blind rendering reproduces all five conjuncts. claims.md C43 states the same scope (composite n >= 2 with (C_1)), oddness, mod rad(n), the no-carry bound 2d < p (= d <= (p-1)/2 for odd p) with digit product == 2 mod p, Route 1 (largest prime p, odd p-smooth m >= 3, Branch L or Branch S p^2 <= n) and Route 2 (smallest prime q >= 3, q^2 <= n, odd q-rough m' >= 3, q^3 <= n or m' prime). Verified all conjuncts on every composite (C_1) solution <= 30000 and digit checks at n = 9, 15, 27173."
+    },
+    {
+      "claim_id": "C44",
+      "is_main": true,
+      "informal_statement": "Corollary 2 (conditional on `WolstenholmePrimesBelowHyp [16843, 2124679] B`): given `WolstenholmePrimesBelowHyp [16843, 2124679] B`, for every prime $p < B$ and exponent $k \\ge 2$, the composite prime power $p^k$ fails $(C_3)$, and passes $(C_2)$ if and only if $k = 2$ and $p \\in \\{16843, 2124679\\}$ (instantiated at $B = 10^{11}$ via Booker, Hathi, Mossinghoff, and Trudgian, 2022, Theorem 1.1).",
+      "lean_theorem": "WolstenholmeConversePrimePowers.corollary2",
+      "lean_statement_sha256": "07405eaae477dfe379670ff6cdd44caac442836c523307963135973c6920e496",
+      "nonvacuous_witness": "WolstenholmeConversePrimePowers.Sanity.corollary2_cited_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Kernel: forall {B}, WolstenholmePrimesBelowHyp [16843, 2124679] B -> forall {p k}, p.Prime -> p < B -> 2 <= k -> not PassesC (p^k) 3 /\\ (PassesC (p^k) 2 <-> k = 2 /\\ (p = 16843 \\/ p = 2124679)). Blind rendering marks the structure as an unproved hypothesis and notes p = 2, 3 are included. claims.md C44 identical (conditional on the hypothesis, prime p < B, k >= 2). The hypothesis is atomic (one field: every prime 5 <= p < B with w p == 1 mod p^4 lies in S) and carries none of the p^5/p^6 residues, which are proved separately (C36, C38). Cited non-vacuity witness corollary2_cited_nonvacuous (B = 17, p = 13, k = 2)."
+    },
+    {
+      "claim_id": "E1",
+      "is_main": false,
+      "informal_statement": "Dual-route C/Python exhaustive search (`t3a` independently re-closed row-for-row by `t3b`) covering all $9{,}324{,}104{,}090{,}729$ odd composites and powers $2^k$ ($2 \\le k \\le 44$) in $(1, 2 \\times 10^{13}]$, matching identically on all $317{,}622$ prefilter survivors and confirming that on $(1, 2 \\times 10^{13}]$, $(C_1)$ holds for exactly $317{,}086$ prime powers plus the three non-prime-powers $\\{27173, 2001341, 16024189487\\}$, $(C_2)$ holds for exactly $\\{16843^2, 2124679^2\\}$, and $(C_3)$ has zero composite solutions.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Proposition 45 is an empirical sweep of every integer in (1, 2 x 10^13]: 9,324,104,090,729 odd composites plus the powers 2^k (2 <= k <= 44), with 317,622 prefilter survivors, run by two independent C/Python programs (t3a, re-closed row for row by t3b). Kernel evaluation of a single residue w(p) mod p^4 at p = 2124679 already peaks near 19 GiB, so a sweep of 2 x 10^13 integers exceeds Lean kernel evaluation scale by many orders of magnitude. The mathematics that makes the sweep exhaustive (oddness, mod rad(n), Kummer/Lucas digit conditions, both enumeration partitions) is proved unconditionally in Lean as prefilter_exhaustiveness (C43), and even non-powers-of-two are excluded in Lean by not_passesC_one_two_pow_mul (C15); only the execution itself is outside Lean. Documented in WolstenholmeConversePrimePowers/BARRIERS.md section 2.",
+      "notes": "No Lean statement; counts_as_lean false. Seat consistency checks: 317,086 = (pi(4472135) - 2) + (pi(27144) - 2) + 1 counts p^2, p^3 (p >= 5) up to 2 x 10^13 plus 9, matching the claim; 2001341 and 16024189487 are squarefree and pass (C_1) by Lucas modulo each prime factor, and every p-free cofactor of each exceeds 140, so they do not contradict cofactor_le_140; 16843^4 > 2 x 10^13 so no p^4 enters."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.NoLargeSqFactor",
+      "justification": "w m - 1 in the predicate: w m = C(2m-1, m-1) >= 1 for every m (n - 1 <= 2n - 1 always, so the binomial is positive; w 0 = w 1 = 1), hence w m - 1 is the true integer w(m) - 1 and never truncates. At m in {0,1} it is 0, which makes NoLargeSqFactor 0/1 false (Sanity.not_noLargeSqFactor_one); every use carries 2 <= m."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.cofactor_le_140",
+      "justification": "n / p ^ n.factorization p: p is prime so p ^ v_p(n) >= 1 is a nonzero divisor, and Nat.ordProj_dvd gives p ^ v_p(n) | n, so the division is exact and equals the p-free cofactor m. For n = 0, factorization 0 = 0 and 0 / 1 = 0 < 2, so the 2 <= m hypothesis excludes it; prime powers give cofactor 1 and are excluded too."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA",
+      "justification": "n / p with p prime (p >= 5, nonzero divisor) and p^a | n, 1 <= a, so p | n and n / p is exact, the integer n/p of the informal statement. n = 0 gives 0 / p = 0 and the trivial instance w 0 == w 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "justification": "n / 3 with constant nonzero divisor 3 and 3^a | n, 1 <= a, so 3 | n and the division is exact (n/3 of the informal statement)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaA_three",
+      "justification": "3 * a - 1 in the modulus exponent: the hypothesis 1 <= a gives 3a >= 3, so 3a - 1 >= 2 is the true integer exponent 3a - 1; no truncation on the guarded domain."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB",
+      "justification": "p ^ r | w m - 1: w m >= 1 for every m, so w m - 1 is exactly w(m) - 1 and the divisibility is exactly w m == 1 (mod p^r); at m in {0,1} both sides are true (w = 1), consistent with the informal iff."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_bounds",
+      "justification": "w m - 1 appears in hypothesis and conclusion; under 2 <= m, w m >= w 2 = 3 so w m - 1 >= 2 is the true positive integer and the bound p^r <= w m - 1 is meaningful (not a truncated 0)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.lemmaB_prime",
+      "justification": "p ^ 2 | w m - 1: w m >= 1 so the subtraction is exact; for m in {0,1} (allowed by m < p) w m - 1 = 0 is the true value w(m) - 1 = 0, a trivial but faithful instance."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.pow_min_dvd_of_passesC",
+      "justification": "p ^ min (r*k) 3 | w m - 1: w m >= 1 for all m, so w m - 1 is the exact integer w(m) - 1; m in {0,1} give the true value 0 and trivial instances, matching the informal statement for all m, k, r in N."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.step5_le_140",
+      "justification": "p | w m - 1 with 2 <= m: w m >= 3 so w m - 1 >= 2 is the exact integer w(m) - 1; no truncation on the guarded domain."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "WolstenholmeConversePrimePowers.w",
+      "justification": "w n = Nat.choose (2*n - 1) (n - 1): for n >= 1 both subtractions are exact (2n - 1 >= 1, n - 1 >= 0) and w n = C(2n-1, n-1) = C(2n,n)/2 (recomputed 2 w(n) = C(2n,n) for n = 1..199). Only n = 0 truncates (w 0 = C(0,0) = 1, a junk value); every main theorem excludes it or treats it harmlessly: PassesC theorems carry n >= 2, prime p, m >= 2 or a product with a prime power, and the unrestricted Lemma C/C3 statements hold trivially at m = 0."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "WolstenholmeConversePrimePowers.w_mod_four_ne_one",
+      "justification": "w n % 4 is Nat remainder with constant strictly positive modulus 4 (no division-by-zero junk), so w n % 4 != 1 is exactly w(n) not == 1 (mod 4) for n >= 2, as claimed."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "WolstenholmeConversePrimePowers.w_two_mul_mod_four",
+      "justification": "w (2*m) % 4 and (w (2*m) + w m) % 4 are Nat remainders with strictly positive modulus 4; a % 4 = b % 4 is exactly a == b (mod 4) and (a + b) % 4 = 0 is exactly a == -b (mod 4), so the two parity branches together are exactly w(2m) == (-1)^m w(m) (mod 4) for m >= 1."
+    }
+  ]
+}
