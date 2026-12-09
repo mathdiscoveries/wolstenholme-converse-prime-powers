@@ -205,3 +205,5 @@ alignment:
       informal: "Prefilter exhaustiveness (Lemma 44): every composite solution n >= 2 to (C_1) is odd, satisfies w(n) ≡ 1 (mod rad(n)), obeys the base-p Kummer/Lucas no-carry digit condition at every prime p | n, and lies in both search partitions (largest-prime Route 1 with Branch L 2m < p and w(m) ≡ 1 (mod p) or Branch S p^2 <= n; smallest-prime Route 2 with q^2 <= n, q-rough m', and q^3 <= n or m' prime)."
     - name: "corollary2"
       informal: "Corollary 2: given WolstenholmePrimesBelowHyp [16843, 2124679] B, every composite prime power p^k (p < B, k >= 2) fails (C_3), and satisfies (C_2) iff k = 2 and p in {16843, 2124679}."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Joseph Wolstenholme, Richard J. McIntosh, Vilmar Trevisan, and Romeo Meštrović and cited authors in sources."
